@@ -73,7 +73,7 @@ SPM 概率字段用 0 到 1 小数。headingDeg 传 null 表示朝向未知，�
 | 地图显示 | JS API 2.0，中心/缩放/标记/路径 | Web v3/staticmap、匹配录制底图或网格参照 |
 | 老人位置与围栏 | 猎鹰 geofence、trace、point 与 terminal 接口 | 本地围栏和轨迹状态继续工作，失败如实记入 trace |
 
-关键参数、触发步骤和来源在 docs/方案文档-归途雷达.md 的高德能力表中列出。页面能力目录不等于实时成功记录。
+关键参数、触发步骤和来源在方案文档的高德能力表中列出。页面能力目录不等于实时成功记录。
 
 ## 自有 MCP 与 skill
 
@@ -83,20 +83,17 @@ SPM 概率字段用 0 到 1 小数。headingDeg 传 null 表示朝向未知，�
 
 ## 测试
 
-以下命令在源码工作区的 anbu 目录运行。完整检查另需相邻 docs 和 submission 文档、Node 与 pytest。
+以下命令在源码根目录运行。Node 测试需 Node，`test_evaluate.py` 需 pytest。
 
     node --test
     python -X utf8 tests/test_guide.py
     python -X utf8 -m unittest discover -s tests
-    python -X utf8 -m pytest -q -p no:cacheprovider tests/test_evaluate.py tests/test_eval_content.py
-    python -X utf8 tools/run_checks.py
+    python -X utf8 -m pytest -q -p no:cacheprovider tests/test_evaluate.py
 
-最近统一检查结果为 test_guide.py 313/313、test_lab.py 23 项、unittest discover 50 项、pytest 17 passed 与 7 subtests passed、Node 75/75、11 个 web JavaScript 文件语法检查通过。各入口有重叠，不相加。
+在本包内实测结果为 test_guide.py 313/313、test_lab.py 23 项、unittest discover 39 项、pytest 6 项、Node 75/75、11 个 web JavaScript 文件语法检查通过。各入口有重叠，不相加。
 
 搜寻评估生成脚本为 tools/eval_search.py。评估报告数字唯一来源为 data/eval/search_report.json。报告种子 2026、每组 300 趟、bootstrap 1,000 次。合成方向 T+30 面积中位数 SPM 1.2150 km²、由近到远 1.8225 km²。仅搜 0.5 km² 时旧扇形 25.67%，SPM 15.00%。随机游走 T+30 搜 2.0 km² 时由近到远 99.67%，SPM 86.33%。合成方向 T+60 的 SPM Top3 为 3.00%。各项 CI、配对差、消融与错配见评估报告第 5 章。全部是合成仿真。
 
-## 构建与安全
-
-docs/build_docs.py 读取方案 Markdown 与引用图片，生成 PDF/DOCX。submission/build_submission.py 递归收录 anbu 源文件，包含 lab.py、mcp_server.py、data/lab_presets.json、data/eval/search_report.json、skill、tests/test_lab.py 与 web 页面。
+## 安全
 
 打包规则排除 config.json、data/quota.json、data/sessions、data/guard_state*.json、capability_ledger.json、call_log.jsonl、本机日志、pyout*.txt、.cdp-*.cjs、deploy 和证书目录。密钥只保存在本机，不随作品传递。

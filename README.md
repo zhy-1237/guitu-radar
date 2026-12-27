@@ -38,4 +38,4 @@ python app.py --mock --port 8071 --state reviewer_v3
 
 - 公网 `/api/health` 返回版本 3.0.0。`/api/capabilities` 分列接入状态与当日成功记录。实时、缓存、录制和本地计算分别标注。
 - 自有服务 `/mcp` 提供风险、优先搜寻区域排序、搜空更新与方向话术。配置和字段约定见 `作品源码/guitu/skill/guitu-search/SKILL.md`。
-- 在 `作品源码/guitu` 运行 `python -X utf8 tests/test_lab.py` 可复核搜寻单元测试。完整工作区的 `tools/run_checks.py` 另需外层 docs、Node 和 pytest。交付检查结果为 test_guide.py 313/313、test_lab.py 23 项、unittest discover 50 项、pytest 17 passed 与 7 subtests passed、Node 75/75、11 个 web JavaScript 文件语法检查通过。各入口有重叠，不相加。
+- 在 `作品源码/guitu` 运行 `python -X utf8 tests/test_lab.py` 可复核搜寻单元测试。`python -X utf8 tests/test_guide.py` 复核守护流程，`node --test` 复核页面逻辑。在本包内实测结果为 test_guide.py 313/313、test_lab.py 23 项、unittest discover 39 项、pytest 6 项、Node 75/75、11 个 web JavaScript 文件语法检查通过。各入口有重叠，不相加。
