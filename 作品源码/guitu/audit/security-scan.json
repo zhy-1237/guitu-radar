@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-12-26T17:55:07+00:00",
+  "scope": "first-party source and example config; private config.json, data/, certs/, vendor, backups and bytecode excluded",
+  "disclaimer": "Lightweight offline triage; not a full SAST/SCA or penetration test.",
+  "filesScanned": 57,
+  "pythonFilesParsed": 26,
+  "dependencyManifests": [],
+  "thirdPartyPythonImports": [
+    "PIL"
+  ],
+  "pipAuditAvailable": false,
+  "possibleCredentialFindings": [],
+  "codeReviewIndicators": [
+    {
+      "file": "tests/test_evaluate.py",
+      "category": "subprocess-use-review",
+      "line": 27
+    },
+    {
+      "file": "tests/test_lab.py",
+      "category": "subprocess-use-review",
+      "line": 80
+    },
+    {
+      "file": "tools/run_checks.py",
+      "category": "subprocess-use-review",
+      "line": 18
+    },
+    {
+      "file": "tools/run_checks.py",
+      "category": "subprocess-use-review",
+      "line": 26
+    }
+  ],
+  "summary": {
+    "possibleCredentials": 0,
+    "thirdPartyImports": 1,
+    "codeReviewIndicators": 4,
+    "syntaxErrors": 0
+  }
+}

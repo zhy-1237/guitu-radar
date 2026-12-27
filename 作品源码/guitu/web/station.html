@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f6f8">
+  <title>驿站协作 · 归途雷达</title>
+  <link rel="stylesheet" href="/web/helper.css">
+</head>
+<body>
+  <main class="wrap">
+    <header><a href="/guard">归途雷达</a><span id="connection">正在连接</span></header>
+    <section class="content">
+      <p id="kind" class="eyebrow">候选驿站 · 协作入口</p>
+      <h1 id="title">正在读取接应信息</h1>
+      <p id="detail" class="detail"></p>
+      <p id="notice" class="notice" role="status"></p>
+      <div class="actions" id="actions" hidden></div>
+      <small class="privacy">仅在老人已实际进入地点后操作。此原型不代表商户已签约或受过培训；离线操作会暂存到本机并在恢复连接后提交。</small>
+    </section>
+  </main>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+  <script src="/web/helper.js" defer></script>
+</body>
+</html>

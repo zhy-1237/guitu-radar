@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>归途雷达 · 守护中</title>
+  <link rel="manifest" href="/web/manifest.webmanifest" />
+  <meta name="theme-color" content="#1A66FF" />
+  <link rel="apple-touch-icon" href="/web/icons/icon-192.png" />
+  <link rel="stylesheet" href="/web/radar.css" />
+</head>
+<body class="elder-page">
+  <header class="elder-header">
+    <div class="elder-brand">
+      <span class="mark">
+        <svg width="22" height="22" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+          <circle cx="15" cy="15" r="10" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>
+          <circle cx="15" cy="15" r="2.4" fill="#fff"/>
+          <path d="M15 15 L23 9" stroke="#9ee7d2" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      归途雷达
+    </div>
+    <span class="signal" id="signal"><i></i><span id="signal-text">未开启定位</span></span>
+  </header>
+
+  <main class="elder-main">
+    <section class="elder-state safe" id="elder-state">
+      <div class="elder-emoji" id="elder-emoji">🏠</div>
+      <div class="elder-title" id="elder-title">您在家附近，很安全</div>
+      <div class="elder-sub" id="elder-sub">守护已经开启，慢慢走，不用怕。</div>
+      <div class="elder-distance" id="elder-distance"></div>
+    </section>
+
+    <!-- 求助：任何时候都能按，一按就通知家属；按下后换成「已经告诉家人了」+ 一键打电话 -->
+    <section class="help-zone" id="help-zone">
+      <button class="help-btn" id="help-btn" type="button">
+        <span class="help-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+          </svg>
+        </span>
+        <span class="help-words">
+          <b id="help-label">我需要帮助</b>
+          <small id="help-small">按一下，家人马上就知道</small>
+        </span>
+      </button>
+      <div class="help-sent" id="help-sent" role="status" aria-live="assertive" hidden>
+        <div class="help-sent-head">
+          <span class="help-check" id="help-check" aria-hidden="true">✓</span>
+          <div>
+            <b id="help-sent-title">已经告诉家人了</b>
+            <p id="help-sent-text">家人马上给您打电话，手机响了就接起来。</p>
+          </div>
+        </div>
+        <a class="call-btn" id="call-btn" href="tel:110">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span><b id="call-label">给家人打电话</b><small id="call-number"></small></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="voice-panel">
+      <div class="label">🔊 亲情语音</div>
+      <div class="text" id="voice-text">子女开启守护后，这里会播放家里的声音，告诉您往哪走。</div>
+      <div class="voice-actions">
+        <button class="btn btn-soft" id="replay-btn" type="button">再听一遍</button>
+        <button class="btn btn-soft" id="home-btn" type="button">我到家了</button>
+      </div>
+    </section>
+
+    <div class="elder-actions">
+      <button class="big-btn" id="start-btn" type="button">开启守护（允许定位）</button>
+      <button class="big-btn ghost" id="stop-btn" type="button" hidden>停止守护</button>
+    </div>
+    <p class="elder-hint" id="hint-text">
+      开启后，子女能在他们的手机上看到您是否走远；走远了会自动提醒您，并告诉您往哪走。
+    </p>
+    <p class="elder-location-status" id="location-status" role="status" aria-live="polite" hidden></p>
+  </main>
+
+  <script src="/web/elder.js"></script>
+</body>
+</html>

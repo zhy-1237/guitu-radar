@@ -1,0 +1,3626 @@
+{
+  "schema": 2,
+  "model": "SPM-1.1",
+  "seed": 2026,
+  "tuningSeed": 2025,
+  "bootstrapSeed": 20261226,
+  "bootstrapReplicates": 1000,
+  "nPerGroup": 300,
+  "tuning": {
+    "seed": 2025,
+    "nPerGroup": 100,
+    "objective": "三组等权平均（1.0 km²命中率与Top3命中率的均值）",
+    "candidatesKappa0": [
+      0.0,
+      1.5,
+      3.0,
+      4.5
+    ],
+    "scores": {
+      "recorded_route": {
+        "0.0": {
+          "fixed1Km2": 0.25,
+          "top3": 0.25,
+          "score": 0.25,
+          "n": 100
+        },
+        "1.5": {
+          "fixed1Km2": 0.41,
+          "top3": 0.24,
+          "score": 0.325,
+          "n": 100
+        },
+        "3.0": {
+          "fixed1Km2": 0.41,
+          "top3": 0.24,
+          "score": 0.325,
+          "n": 100
+        },
+        "4.5": {
+          "fixed1Km2": 0.41,
+          "top3": 0.29,
+          "score": 0.35,
+          "n": 100
+        }
+      },
+      "synthetic_direction": {
+        "0.0": {
+          "fixed1Km2": 0.17,
+          "top3": 0.15,
+          "score": 0.16,
+          "n": 100
+        },
+        "1.5": {
+          "fixed1Km2": 0.38,
+          "top3": 0.24,
+          "score": 0.31,
+          "n": 100
+        },
+        "3.0": {
+          "fixed1Km2": 0.44,
+          "top3": 0.32,
+          "score": 0.38,
+          "n": 100
+        },
+        "4.5": {
+          "fixed1Km2": 0.46,
+          "top3": 0.38,
+          "score": 0.42,
+          "n": 100
+        }
+      },
+      "random_walk": {
+        "0.0": {
+          "fixed1Km2": 0.81,
+          "top3": 0.76,
+          "score": 0.785,
+          "n": 100
+        },
+        "1.5": {
+          "fixed1Km2": 0.78,
+          "top3": 0.77,
+          "score": 0.775,
+          "n": 100
+        },
+        "3.0": {
+          "fixed1Km2": 0.78,
+          "top3": 0.73,
+          "score": 0.755,
+          "n": 100
+        },
+        "4.5": {
+          "fixed1Km2": 0.78,
+          "top3": 0.71,
+          "score": 0.745,
+          "n": 100
+        }
+      },
+      "_macro": {
+        "0.0": 0.3983,
+        "1.5": 0.47,
+        "3.0": 0.4867,
+        "4.5": 0.505
+      }
+    },
+    "selectedKappa0": 4.5,
+    "applied": true,
+    "productKappa0": 4.5,
+    "note": "候选 κ₀逐一进入同一公式，种子 2025 三组等权目标的最高分胜出；正式报告使用独立种子 2026，未在报告集上继续调参。"
+  },
+  "summary": "种子 2025 的分层调参选出 κ₀=4.5，已用于产品和种子 2026 正式评估。合成方向组 T+30 分钟，SPM 找到一半目标的面积中位数为 1.215 km²，由近到远为 1.823 km²，较由近到远少；录制路线组分别为 1.417 与 2.632 km²，较由近到远少。该组的轨迹与走廊共享录制折线，存在循环论证风险，主要结论优先看合成方向组。随机游走组 T+30 分钟搜 2.0 km²，SPM 命中率 86.3%，低于由近到远的 99.7%。合成方向组 T+60 分钟前三分区命中率为 3.0%，显示较长失联后分辨力下降。旧扇形在合成方向组 T+30 分钟的 0.5 km² 命中率较高（25.7%，SPM 15.0%），P80 面积在合成方向组为 5.872 km²、SPM 2.025 km²（旧扇形更差），随机游走组为 5.265 km²、SPM 1.012 km²（旧扇形更差）。合成方向组消融中，去掉朝向使 Top3 命中变化 -21.0%；去掉锚点为 +0.7%、去掉 POI 为 +0.0%，本组仿真未显示可测增益。",
+  "horizonsMin": [
+    15,
+    30,
+    60
+  ],
+  "cellAreaKm2": 0.2025,
+  "gridAreaKm2": 24.5025,
+  "method": {
+    "start": "每条轨迹选 5–40 分钟内的最后有效上报点，分别预测其后 15/30/60 分钟位置。",
+    "answerLeakage": "模型只接收最后上报点、截至该点的朝向、失联时长、可用锚点、路线和 POI。模型排序生成后才读取未来位置作为答案。",
+    "fixedArea": "按 450 米方格累加面积，步行到达时间不计入面积命中指标。三种方法对全部 121 个方格排序。",
+    "oldSector": "旧扇形基线先按最后朝向 ±35°内方格由近到远，再排其余方格；无可靠朝向时按距离。",
+    "nearToFar": "全部方格按方格中心到最后上报点的直线距离排列。",
+    "areaToTarget": "找到真实所在方格前累计的搜索面积，网格外视作无穷大，达到未找到比例时分位记为 null。",
+    "areaToCaptureModelMass": "按各排序累计 SPM 网格概率所需面积，仅描述模型概率覆盖，不等于真实命中。",
+    "groups": {
+      "recorded_route": "使用 evaluate.py 的 walk() 与 demo_snapshot 录制的家到锚点折线。评估路线和模型走廊共享折线，存在循环论证风险。",
+      "synthetic_direction": "使用 evaluate.py 的 walk() 朝随机合成锚点运动，不沿录制折线；模型走廊只由最后点和已知合成锚点直连生成，不取自答案路线。",
+      "random_walk": "随机游走生成器每 30–120 秒重采样方向，不给模型锚点或路线，和前两组生成机制不同。"
+    },
+    "limits": [
+      "轨迹均从望京录制场景附近生成，不代表真实案件或跨城市效果。",
+      "坐标落在 11×11 方格之外按未找到计入。",
+      "面积排序是空间优先级比较，未将路网阻隔、建筑可进入性或志愿者移动动态建模。"
+    ]
+  },
+  "groups": {
+    "recorded_route": {
+      "15": {
+        "n": 300,
+        "gridOutsideRate": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "methods": {
+          "spm": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 0.6075,
+                "ci95": [
+                  0.6075,
+                  0.6075
+                ]
+              },
+              "p80": {
+                "estimate": 0.81,
+                "ci95": [
+                  0.81,
+                  1.0125
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 0.6075,
+                "ci95": [
+                  0.6075,
+                  0.6075
+                ]
+              },
+              "mass80Median": {
+                "estimate": 1.215,
+                "ci95": [
+                  1.215,
+                  1.215
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.4333,
+                "ci95": [
+                  0.3767,
+                  0.49
+                ]
+              },
+              "1.0": {
+                "estimate": 0.84,
+                "ci95": [
+                  0.7967,
+                  0.8767
+                ]
+              },
+              "2.0": {
+                "estimate": 0.9167,
+                "ci95": [
+                  0.8833,
+                  0.95
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.6667,
+              "ci95": [
+                0.6133,
+                0.7167
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": {
+                "estimate": -0.405,
+                "ci95": [
+                  -0.6075,
+                  -0.405
+                ],
+                "nInGrid": 300
+              },
+              "pairedAreaToTargetP80DifferenceKm2": {
+                "estimate": 0.0,
+                "ci95": [
+                  -0.2025,
+                  0.0
+                ],
+                "nInGrid": 300
+              },
+              "top3Rate": {
+                "estimate": 0.5067,
+                "ci95": [
+                  0.4467,
+                  0.5633
+                ]
+              },
+              "fixedAreaRate": {
+                "0.5": {
+                  "estimate": 0.2733,
+                  "ci95": [
+                    0.2267,
+                    0.3233
+                  ]
+                },
+                "1.0": {
+                  "estimate": 0.68,
+                  "ci95": [
+                    0.6233,
+                    0.73
+                  ]
+                },
+                "2.0": {
+                  "estimate": -0.07,
+                  "ci95": [
+                    -0.1033,
+                    -0.04
+                  ]
+                }
+              }
+            }
+          },
+          "old_sector": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 1.8225,
+                "ci95": [
+                  1.0125,
+                  4.455
+                ]
+              },
+              "p80": {
+                "estimate": 5.67,
+                "ci95": [
+                  5.67,
+                  5.67
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 4.86,
+                "ci95": [
+                  4.86,
+                  4.86
+                ]
+              },
+              "mass80Median": {
+                "estimate": 5.67,
+                "ci95": [
+                  5.67,
+                  5.67
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.3967,
+                "ci95": [
+                  0.3433,
+                  0.4533
+                ]
+              },
+              "1.0": {
+                "estimate": 0.4033,
+                "ci95": [
+                  0.3467,
+                  0.4567
+                ]
+              },
+              "2.0": {
+                "estimate": 0.55,
+                "ci95": [
+                  0.4967,
+                  0.61
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.4033,
+              "ci95": [
+                0.35,
+                0.4567
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": {
+                "estimate": 0.0,
+                "ci95": [
+                  0.0,
+                  4.05
+                ],
+                "nInGrid": 300
+              },
+              "pairedAreaToTargetP80DifferenceKm2": {
+                "estimate": 4.6575,
+                "ci95": [
+                  4.6575,
+                  4.6575
+                ],
+                "nInGrid": 300
+              },
+              "top3Rate": {
+                "estimate": 0.2433,
+                "ci95": [
+                  0.1733,
+                  0.3167
+                ]
+              },
+              "fixedAreaRate": {
+                "0.5": {
+                  "estimate": 0.2367,
+                  "ci95": [
+                    0.1567,
+                    0.3067
+                  ]
+                },
+                "1.0": {
+                  "estimate": 0.2433,
+                  "ci95": [
+                    0.17,
+                    0.3133
+                  ]
+                },
+                "2.0": {
+                  "estimate": -0.4367,
+                  "ci95": [
+                    -0.4933,
+                    -0.3767
+                  ]
+                }
+              }
+            }
+          },
+          "near_to_far": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 1.0125,
+                "ci95": [
+                  1.0125,
+                  1.0125
+                ]
+              },
+              "p80": {
+                "estimate": 1.8225,
+                "ci95": [
+                  1.8225,
+                  1.8225
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 1.0125,
+                "ci95": [
+                  1.0125,
+                  1.0125
+                ]
+              },
+              "mass80Median": {
+                "estimate": 2.43,
+                "ci95": [
+                  2.43,
+                  2.6325
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.16,
+                "ci95": [
+                  0.1233,
+                  0.2033
+                ]
+              },
+              "1.0": {
+                "estimate": 0.16,
+                "ci95": [
+                  0.1233,
+                  0.2
+                ]
+              },
+              "2.0": {
+                "estimate": 0.9867,
+                "ci95": [
+                  0.9733,
+                  0.9967
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.16,
+              "ci95": [
+                0.12,
+                0.2033
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": null,
+              "pairedAreaToTargetP80DifferenceKm2": null,
+              "top3Rate": null,
+              "fixedAreaRate": {}
+            }
+          }
+        }
+      },
+      "30": {
+        "n": 300,
+        "gridOutsideRate": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "methods": {
+          "spm": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 1.4175,
+                "ci95": [
+                  1.0125,
+                  1.62
+                ]
+              },
+              "p80": {
+                "estimate": 4.05,
+                "ci95": [
+                  3.24,
+                  4.05
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 0.81,
+                "ci95": [
+                  0.81,
+                  0.81
+                ]
+              },
+              "mass80Median": {
+                "estimate": 2.835,
+                "ci95": [
+                  2.835,
+                  2.835
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.1233,
+                "ci95": [
+                  0.0867,
+                  0.16
+                ]
+              },
+              "1.0": {
+                "estimate": 0.3567,
+                "ci95": [
+                  0.3033,
+                  0.4133
+                ]
+              },
+              "2.0": {
+                "estimate": 0.6967,
+                "ci95": [
+                  0.64,
+                  0.7467
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.24,
+              "ci95": [
+                0.1933,
+                0.2867
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": {
+                "estimate": -0.6075,
+                "ci95": [
+                  -1.0125,
+                  -0.6075
+                ],
+                "nInGrid": 300
+              },
+              "pairedAreaToTargetP80DifferenceKm2": {
+                "estimate": -0.2025,
+                "ci95": [
+                  -0.2025,
+                  -0.2025
+                ],
+                "nInGrid": 300
+              },
+              "top3Rate": {
+                "estimate": 0.2333,
+                "ci95": [
+                  0.19,
+                  0.28
+                ]
+              },
+              "fixedAreaRate": {
+                "0.5": {
+                  "estimate": 0.1167,
+                  "ci95": [
+                    0.08,
+                    0.1567
+                  ]
+                },
+                "1.0": {
+                  "estimate": 0.35,
+                  "ci95": [
+                    0.2967,
+                    0.41
+                  ]
+                },
+                "2.0": {
+                  "estimate": 0.23,
+                  "ci95": [
+                    0.17,
+                    0.29
+                  ]
+                }
+              }
+            }
+          },
+          "old_sector": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 1.8225,
+                "ci95": [
+                  1.0125,
+                  4.2525
+                ]
+              },
+              "p80": {
+                "estimate": 6.885,
+                "ci95": [
+                  6.075,
+                  8.3025
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 4.86,
+                "ci95": [
+                  4.86,
+                  4.86
+                ]
+              },
+              "mass80Median": {
+                "estimate": 5.67,
+                "ci95": [
+                  5.67,
+                  5.67
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.2,
+                "ci95": [
+                  0.1533,
+                  0.2467
+                ]
+              },
+              "1.0": {
+                "estimate": 0.3933,
+                "ci95": [
+                  0.3433,
+                  0.4533
+                ]
+              },
+              "2.0": {
+                "estimate": 0.54,
+                "ci95": [
+                  0.4833,
+                  0.6
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.2633,
+              "ci95": [
+                0.21,
+                0.3167
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": {
+                "estimate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "nInGrid": 300
+              },
+              "pairedAreaToTargetP80DifferenceKm2": {
+                "estimate": 4.2525,
+                "ci95": [
+                  4.05,
+                  4.455
+                ],
+                "nInGrid": 300
+              },
+              "top3Rate": {
+                "estimate": 0.2567,
+                "ci95": [
+                  0.21,
+                  0.3067
+                ]
+              },
+              "fixedAreaRate": {
+                "0.5": {
+                  "estimate": 0.1933,
+                  "ci95": [
+                    0.1467,
+                    0.24
+                  ]
+                },
+                "1.0": {
+                  "estimate": 0.3867,
+                  "ci95": [
+                    0.3267,
+                    0.4433
+                  ]
+                },
+                "2.0": {
+                  "estimate": 0.0733,
+                  "ci95": [
+                    -0.0033,
+                    0.1433
+                  ]
+                }
+              }
+            }
+          },
+          "near_to_far": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 2.6325,
+                "ci95": [
+                  1.8225,
+                  4.2525
+                ]
+              },
+              "p80": {
+                "estimate": 4.2525,
+                "ci95": [
+                  4.2525,
+                  5.0625
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 1.62,
+                "ci95": [
+                  1.4175,
+                  1.62
+                ]
+              },
+              "mass80Median": {
+                "estimate": 4.86,
+                "ci95": [
+                  4.86,
+                  5.0625
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.0067,
+                "ci95": [
+                  0.0,
+                  0.0167
+                ]
+              },
+              "1.0": {
+                "estimate": 0.0067,
+                "ci95": [
+                  0.0,
+                  0.0167
+                ]
+              },
+              "2.0": {
+                "estimate": 0.4667,
+                "ci95": [
+                  0.41,
+                  0.5233
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.0067,
+              "ci95": [
+                0.0,
+                0.0167
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": null,
+              "pairedAreaToTargetP80DifferenceKm2": null,
+              "top3Rate": null,
+              "fixedAreaRate": {}
+            }
+          }
+        }
+      },
+      "60": {
+        "n": 300,
+        "gridOutsideRate": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "methods": {
+          "spm": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 5.265,
+                "ci95": [
+                  5.265,
+                  5.67
+                ]
+              },
+              "p80": {
+                "estimate": 9.315,
+                "ci95": [
+                  9.1125,
+                  11.5425
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 1.0125,
+                "ci95": [
+                  1.0125,
+                  1.215
+                ]
+              },
+              "mass80Median": {
+                "estimate": 5.265,
+                "ci95": [
+                  5.265,
+                  5.265
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.0033,
+                "ci95": [
+                  0.0,
+                  0.01
+                ]
+              },
+              "1.0": {
+                "estimate": 0.0067,
+                "ci95": [
+                  0.0,
+                  0.0167
+                ]
+              },
+              "2.0": {
+                "estimate": 0.0433,
+                "ci95": [
+                  0.02,
+                  0.0667
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.0033,
+              "ci95": [
+                0.0,
+                0.01
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": {
+                "estimate": -1.8225,
+                "ci95": [
+                  -2.43,
+                  -1.0125
+                ],
+                "nInGrid": 300
+              },
+              "pairedAreaToTargetP80DifferenceKm2": {
+                "estimate": 0.2025,
+                "ci95": [
+                  0.0,
+                  0.405
+                ],
+                "nInGrid": 300
+              },
+              "top3Rate": {
+                "estimate": 0.0033,
+                "ci95": [
+                  0.0,
+                  0.0133
+                ]
+              },
+              "fixedAreaRate": {
+                "0.5": {
+                  "estimate": 0.0033,
+                  "ci95": [
+                    0.0,
+                    0.01
+                  ]
+                },
+                "1.0": {
+                  "estimate": 0.0067,
+                  "ci95": [
+                    0.0,
+                    0.0167
+                  ]
+                },
+                "2.0": {
+                  "estimate": 0.0367,
+                  "ci95": [
+                    0.0167,
+                    0.06
+                  ]
+                }
+              }
+            }
+          },
+          "old_sector": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 7.0875,
+                "ci95": [
+                  3.4425,
+                  8.3025
+                ]
+              },
+              "p80": {
+                "estimate": 12.15,
+                "ci95": [
+                  12.15,
+                  12.3525
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 5.265,
+                "ci95": [
+                  5.265,
+                  5.265
+                ]
+              },
+              "mass80Median": {
+                "estimate": 7.29,
+                "ci95": [
+                  7.29,
+                  7.29
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "1.0": {
+                "estimate": 0.1133,
+                "ci95": [
+                  0.08,
+                  0.15
+                ]
+              },
+              "2.0": {
+                "estimate": 0.28,
+                "ci95": [
+                  0.23,
+                  0.3267
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.0167,
+              "ci95": [
+                0.0033,
+                0.0333
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": {
+                "estimate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "nInGrid": 300
+              },
+              "pairedAreaToTargetP80DifferenceKm2": {
+                "estimate": 3.0375,
+                "ci95": [
+                  3.0375,
+                  3.24
+                ],
+                "nInGrid": 300
+              },
+              "top3Rate": {
+                "estimate": 0.0167,
+                "ci95": [
+                  0.0033,
+                  0.0333
+                ]
+              },
+              "fixedAreaRate": {
+                "0.5": {
+                  "estimate": 0.0,
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "1.0": {
+                  "estimate": 0.1133,
+                  "ci95": [
+                    0.0767,
+                    0.15
+                  ]
+                },
+                "2.0": {
+                  "estimate": 0.2733,
+                  "ci95": [
+                    0.2233,
+                    0.3267
+                  ]
+                }
+              }
+            }
+          },
+          "near_to_far": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 8.7075,
+                "ci95": [
+                  8.7075,
+                  9.1125
+                ]
+              },
+              "p80": {
+                "estimate": 12.3525,
+                "ci95": [
+                  12.3525,
+                  12.3525
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 1.62,
+                "ci95": [
+                  1.62,
+                  1.62
+                ]
+              },
+              "mass80Median": {
+                "estimate": 7.29,
+                "ci95": [
+                  7.0875,
+                  7.29
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "1.0": {
+                "estimate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "2.0": {
+                "estimate": 0.0067,
+                "ci95": [
+                  0.0,
+                  0.0167
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": null,
+              "pairedAreaToTargetP80DifferenceKm2": null,
+              "top3Rate": null,
+              "fixedAreaRate": {}
+            }
+          }
+        }
+      }
+    },
+    "synthetic_direction": {
+      "15": {
+        "n": 300,
+        "gridOutsideRate": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "methods": {
+          "spm": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 0.405,
+                "ci95": [
+                  0.405,
+                  0.405
+                ]
+              },
+              "p80": {
+                "estimate": 0.81,
+                "ci95": [
+                  0.81,
+                  1.0125
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 0.405,
+                "ci95": [
+                  0.405,
+                  0.405
+                ]
+              },
+              "mass80Median": {
+                "estimate": 1.0125,
+                "ci95": [
+                  1.0125,
+                  1.0125
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.5567,
+                "ci95": [
+                  0.4967,
+                  0.61
+                ]
+              },
+              "1.0": {
+                "estimate": 0.8133,
+                "ci95": [
+                  0.7667,
+                  0.8533
+                ]
+              },
+              "2.0": {
+                "estimate": 0.9367,
+                "ci95": [
+                  0.9067,
+                  0.9633
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.6867,
+              "ci95": [
+                0.6333,
+                0.7367
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": {
+                "estimate": 0.0,
+                "ci95": [
+                  -0.2025,
+                  0.0
+                ],
+                "nInGrid": 300
+              },
+              "pairedAreaToTargetP80DifferenceKm2": {
+                "estimate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.2025
+                ],
+                "nInGrid": 300
+              },
+              "top3Rate": {
+                "estimate": 0.1933,
+                "ci95": [
+                  0.1267,
+                  0.26
+                ]
+              },
+              "fixedAreaRate": {
+                "0.5": {
+                  "estimate": 0.24,
+                  "ci95": [
+                    0.1933,
+                    0.2933
+                  ]
+                },
+                "1.0": {
+                  "estimate": 0.1833,
+                  "ci95": [
+                    0.1133,
+                    0.25
+                  ]
+                },
+                "2.0": {
+                  "estimate": -0.0467,
+                  "ci95": [
+                    -0.0767,
+                    -0.0167
+                  ]
+                }
+              }
+            }
+          },
+          "old_sector": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 0.405,
+                "ci95": [
+                  0.405,
+                  0.81
+                ]
+              },
+              "p80": {
+                "estimate": 5.265,
+                "ci95": [
+                  5.0625,
+                  5.4675
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 4.455,
+                "ci95": [
+                  1.8225,
+                  4.455
+                ]
+              },
+              "mass80Median": {
+                "estimate": 5.0625,
+                "ci95": [
+                  4.86,
+                  5.0625
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.5,
+                "ci95": [
+                  0.4467,
+                  0.5567
+                ]
+              },
+              "1.0": {
+                "estimate": 0.5733,
+                "ci95": [
+                  0.52,
+                  0.63
+                ]
+              },
+              "2.0": {
+                "estimate": 0.6433,
+                "ci95": [
+                  0.5867,
+                  0.6933
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.5533,
+              "ci95": [
+                0.5,
+                0.61
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": {
+                "estimate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "nInGrid": 300
+              },
+              "pairedAreaToTargetP80DifferenceKm2": {
+                "estimate": 4.6575,
+                "ci95": [
+                  4.455,
+                  4.6575
+                ],
+                "nInGrid": 300
+              },
+              "top3Rate": {
+                "estimate": 0.06,
+                "ci95": [
+                  -0.01,
+                  0.14
+                ]
+              },
+              "fixedAreaRate": {
+                "0.5": {
+                  "estimate": 0.1833,
+                  "ci95": [
+                    0.11,
+                    0.2567
+                  ]
+                },
+                "1.0": {
+                  "estimate": -0.0567,
+                  "ci95": [
+                    -0.1233,
+                    0.01
+                  ]
+                },
+                "2.0": {
+                  "estimate": -0.34,
+                  "ci95": [
+                    -0.3967,
+                    -0.28
+                  ]
+                }
+              }
+            }
+          },
+          "near_to_far": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 0.81,
+                "ci95": [
+                  0.6075,
+                  0.81
+                ]
+              },
+              "p80": {
+                "estimate": 1.215,
+                "ci95": [
+                  1.0125,
+                  1.4175
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 0.6075,
+                "ci95": [
+                  0.6075,
+                  0.6075
+                ]
+              },
+              "mass80Median": {
+                "estimate": 1.8225,
+                "ci95": [
+                  1.8225,
+                  1.8225
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.3167,
+                "ci95": [
+                  0.2667,
+                  0.3733
+                ]
+              },
+              "1.0": {
+                "estimate": 0.63,
+                "ci95": [
+                  0.5767,
+                  0.6833
+                ]
+              },
+              "2.0": {
+                "estimate": 0.9833,
+                "ci95": [
+                  0.9667,
+                  0.9967
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.4933,
+              "ci95": [
+                0.4333,
+                0.5467
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": null,
+              "pairedAreaToTargetP80DifferenceKm2": null,
+              "top3Rate": null,
+              "fixedAreaRate": {}
+            }
+          }
+        }
+      },
+      "30": {
+        "n": 300,
+        "gridOutsideRate": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "methods": {
+          "spm": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 1.215,
+                "ci95": [
+                  1.0125,
+                  1.4175
+                ]
+              },
+              "p80": {
+                "estimate": 2.025,
+                "ci95": [
+                  1.8225,
+                  2.43
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 0.6075,
+                "ci95": [
+                  0.6075,
+                  0.6075
+                ]
+              },
+              "mass80Median": {
+                "estimate": 2.43,
+                "ci95": [
+                  2.43,
+                  2.6325
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.15,
+                "ci95": [
+                  0.1067,
+                  0.19
+                ]
+              },
+              "1.0": {
+                "estimate": 0.36,
+                "ci95": [
+                  0.3033,
+                  0.4133
+                ]
+              },
+              "2.0": {
+                "estimate": 0.7633,
+                "ci95": [
+                  0.7133,
+                  0.81
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.3133,
+              "ci95": [
+                0.26,
+                0.3667
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": {
+                "estimate": -0.6075,
+                "ci95": [
+                  -0.81,
+                  -0.6075
+                ],
+                "nInGrid": 300
+              },
+              "pairedAreaToTargetP80DifferenceKm2": {
+                "estimate": 0.2025,
+                "ci95": [
+                  0.0,
+                  0.405
+                ],
+                "nInGrid": 300
+              },
+              "top3Rate": {
+                "estimate": 0.19,
+                "ci95": [
+                  0.1367,
+                  0.24
+                ]
+              },
+              "fixedAreaRate": {
+                "0.5": {
+                  "estimate": 0.0967,
+                  "ci95": [
+                    0.06,
+                    0.1333
+                  ]
+                },
+                "1.0": {
+                  "estimate": 0.19,
+                  "ci95": [
+                    0.1367,
+                    0.2467
+                  ]
+                },
+                "2.0": {
+                  "estimate": 0.2233,
+                  "ci95": [
+                    0.1567,
+                    0.2833
+                  ]
+                }
+              }
+            }
+          },
+          "old_sector": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 1.0125,
+                "ci95": [
+                  0.81,
+                  1.215
+                ]
+              },
+              "p80": {
+                "estimate": 5.8725,
+                "ci95": [
+                  5.67,
+                  6.075
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 4.455,
+                "ci95": [
+                  4.455,
+                  4.86
+                ]
+              },
+              "mass80Median": {
+                "estimate": 5.4675,
+                "ci95": [
+                  5.4675,
+                  5.4675
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.2567,
+                "ci95": [
+                  0.2067,
+                  0.3067
+                ]
+              },
+              "1.0": {
+                "estimate": 0.4867,
+                "ci95": [
+                  0.43,
+                  0.54
+                ]
+              },
+              "2.0": {
+                "estimate": 0.62,
+                "ci95": [
+                  0.56,
+                  0.6767
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.3967,
+              "ci95": [
+                0.34,
+                0.4533
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": {
+                "estimate": 0.0,
+                "ci95": [
+                  -0.2025,
+                  0.0
+                ],
+                "nInGrid": 300
+              },
+              "pairedAreaToTargetP80DifferenceKm2": {
+                "estimate": 4.2525,
+                "ci95": [
+                  4.05,
+                  4.455
+                ],
+                "nInGrid": 300
+              },
+              "top3Rate": {
+                "estimate": 0.2733,
+                "ci95": [
+                  0.2167,
+                  0.3367
+                ]
+              },
+              "fixedAreaRate": {
+                "0.5": {
+                  "estimate": 0.2033,
+                  "ci95": [
+                    0.15,
+                    0.2567
+                  ]
+                },
+                "1.0": {
+                  "estimate": 0.3167,
+                  "ci95": [
+                    0.2567,
+                    0.38
+                  ]
+                },
+                "2.0": {
+                  "estimate": 0.08,
+                  "ci95": [
+                    0.01,
+                    0.15
+                  ]
+                }
+              }
+            }
+          },
+          "near_to_far": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 1.8225,
+                "ci95": [
+                  1.62,
+                  2.025
+                ]
+              },
+              "p80": {
+                "estimate": 3.24,
+                "ci95": [
+                  2.835,
+                  3.4425
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 1.0125,
+                "ci95": [
+                  1.0125,
+                  1.0125
+                ]
+              },
+              "mass80Median": {
+                "estimate": 4.2525,
+                "ci95": [
+                  4.2525,
+                  4.2525
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.0533,
+                "ci95": [
+                  0.03,
+                  0.08
+                ]
+              },
+              "1.0": {
+                "estimate": 0.17,
+                "ci95": [
+                  0.1267,
+                  0.2067
+                ]
+              },
+              "2.0": {
+                "estimate": 0.54,
+                "ci95": [
+                  0.4833,
+                  0.5967
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.1233,
+              "ci95": [
+                0.0867,
+                0.16
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": null,
+              "pairedAreaToTargetP80DifferenceKm2": null,
+              "top3Rate": null,
+              "fixedAreaRate": {}
+            }
+          }
+        }
+      },
+      "60": {
+        "n": 300,
+        "gridOutsideRate": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "methods": {
+          "spm": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 3.24,
+                "ci95": [
+                  3.0375,
+                  3.645
+                ]
+              },
+              "p80": {
+                "estimate": 6.075,
+                "ci95": [
+                  5.265,
+                  6.6825
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 0.81,
+                "ci95": [
+                  0.81,
+                  0.81
+                ]
+              },
+              "mass80Median": {
+                "estimate": 4.6575,
+                "ci95": [
+                  4.455,
+                  4.6575
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.0167,
+                "ci95": [
+                  0.0033,
+                  0.0333
+                ]
+              },
+              "1.0": {
+                "estimate": 0.0367,
+                "ci95": [
+                  0.0167,
+                  0.06
+                ]
+              },
+              "2.0": {
+                "estimate": 0.25,
+                "ci95": [
+                  0.2033,
+                  0.2967
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.03,
+              "ci95": [
+                0.0133,
+                0.05
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": {
+                "estimate": -1.62,
+                "ci95": [
+                  -1.8225,
+                  -1.4175
+                ],
+                "nInGrid": 300
+              },
+              "pairedAreaToTargetP80DifferenceKm2": {
+                "estimate": 0.405,
+                "ci95": [
+                  0.0,
+                  0.6075
+                ],
+                "nInGrid": 300
+              },
+              "top3Rate": {
+                "estimate": 0.0133,
+                "ci95": [
+                  -0.0033,
+                  0.0333
+                ]
+              },
+              "fixedAreaRate": {
+                "0.5": {
+                  "estimate": 0.0067,
+                  "ci95": [
+                    -0.0067,
+                    0.02
+                  ]
+                },
+                "1.0": {
+                  "estimate": 0.0,
+                  "ci95": [
+                    -0.02,
+                    0.02
+                  ]
+                },
+                "2.0": {
+                  "estimate": 0.1767,
+                  "ci95": [
+                    0.13,
+                    0.22
+                  ]
+                }
+              }
+            }
+          },
+          "old_sector": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 3.0375,
+                "ci95": [
+                  2.2275,
+                  4.455
+                ]
+              },
+              "p80": {
+                "estimate": 8.505,
+                "ci95": [
+                  7.8975,
+                  9.5175
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 4.6575,
+                "ci95": [
+                  4.455,
+                  4.86
+                ]
+              },
+              "mass80Median": {
+                "estimate": 6.6825,
+                "ci95": [
+                  6.6825,
+                  6.885
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.0267,
+                "ci95": [
+                  0.01,
+                  0.0467
+                ]
+              },
+              "1.0": {
+                "estimate": 0.1667,
+                "ci95": [
+                  0.1267,
+                  0.21
+                ]
+              },
+              "2.0": {
+                "estimate": 0.4167,
+                "ci95": [
+                  0.3633,
+                  0.47
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.0867,
+              "ci95": [
+                0.0567,
+                0.12
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": {
+                "estimate": 0.0,
+                "ci95": [
+                  -0.6075,
+                  0.0
+                ],
+                "nInGrid": 300
+              },
+              "pairedAreaToTargetP80DifferenceKm2": {
+                "estimate": 3.4425,
+                "ci95": [
+                  3.4425,
+                  3.8475
+                ],
+                "nInGrid": 300
+              },
+              "top3Rate": {
+                "estimate": 0.07,
+                "ci95": [
+                  0.0333,
+                  0.1067
+                ]
+              },
+              "fixedAreaRate": {
+                "0.5": {
+                  "estimate": 0.0167,
+                  "ci95": [
+                    -0.0033,
+                    0.0333
+                  ]
+                },
+                "1.0": {
+                  "estimate": 0.13,
+                  "ci95": [
+                    0.0867,
+                    0.1767
+                  ]
+                },
+                "2.0": {
+                  "estimate": 0.3433,
+                  "ci95": [
+                    0.2833,
+                    0.4067
+                  ]
+                }
+              }
+            }
+          },
+          "near_to_far": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 5.0625,
+                "ci95": [
+                  4.6575,
+                  5.265
+                ]
+              },
+              "p80": {
+                "estimate": 7.695,
+                "ci95": [
+                  7.0875,
+                  8.505
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 1.215,
+                "ci95": [
+                  1.215,
+                  1.215
+                ]
+              },
+              "mass80Median": {
+                "estimate": 5.67,
+                "ci95": [
+                  5.67,
+                  5.8725
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.01,
+                "ci95": [
+                  0.0,
+                  0.0233
+                ]
+              },
+              "1.0": {
+                "estimate": 0.0367,
+                "ci95": [
+                  0.0167,
+                  0.06
+                ]
+              },
+              "2.0": {
+                "estimate": 0.0733,
+                "ci95": [
+                  0.0467,
+                  0.1033
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.0167,
+              "ci95": [
+                0.0033,
+                0.03
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": null,
+              "pairedAreaToTargetP80DifferenceKm2": null,
+              "top3Rate": null,
+              "fixedAreaRate": {}
+            }
+          }
+        }
+      }
+    },
+    "random_walk": {
+      "15": {
+        "n": 300,
+        "gridOutsideRate": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "methods": {
+          "spm": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 0.2025,
+                "ci95": [
+                  0.2025,
+                  0.2025
+                ]
+              },
+              "p80": {
+                "estimate": 0.405,
+                "ci95": [
+                  0.2025,
+                  0.405
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 0.405,
+                "ci95": [
+                  0.405,
+                  0.6075
+                ]
+              },
+              "mass80Median": {
+                "estimate": 1.215,
+                "ci95": [
+                  1.215,
+                  1.215
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.86,
+                "ci95": [
+                  0.8233,
+                  0.8933
+                ]
+              },
+              "1.0": {
+                "estimate": 0.9067,
+                "ci95": [
+                  0.8733,
+                  0.94
+                ]
+              },
+              "2.0": {
+                "estimate": 0.94,
+                "ci95": [
+                  0.9133,
+                  0.9667
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.8833,
+              "ci95": [
+                0.8433,
+                0.9167
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": {
+                "estimate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "nInGrid": 300
+              },
+              "pairedAreaToTargetP80DifferenceKm2": {
+                "estimate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "nInGrid": 300
+              },
+              "top3Rate": {
+                "estimate": -0.0133,
+                "ci95": [
+                  -0.0433,
+                  0.02
+                ]
+              },
+              "fixedAreaRate": {
+                "0.5": {
+                  "estimate": 0.0033,
+                  "ci95": [
+                    -0.0267,
+                    0.0333
+                  ]
+                },
+                "1.0": {
+                  "estimate": -0.04,
+                  "ci95": [
+                    -0.0767,
+                    -0.0067
+                  ]
+                },
+                "2.0": {
+                  "estimate": -0.06,
+                  "ci95": [
+                    -0.0867,
+                    -0.0333
+                  ]
+                }
+              }
+            }
+          },
+          "old_sector": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 4.86,
+                "ci95": [
+                  4.455,
+                  4.86
+                ]
+              },
+              "p80": {
+                "estimate": 5.0625,
+                "ci95": [
+                  5.0625,
+                  5.265
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 1.215,
+                "ci95": [
+                  1.215,
+                  1.215
+                ]
+              },
+              "mass80Median": {
+                "estimate": 5.0625,
+                "ci95": [
+                  5.0625,
+                  5.0625
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.3033,
+                "ci95": [
+                  0.25,
+                  0.3567
+                ]
+              },
+              "1.0": {
+                "estimate": 0.3267,
+                "ci95": [
+                  0.2767,
+                  0.38
+                ]
+              },
+              "2.0": {
+                "estimate": 0.33,
+                "ci95": [
+                  0.28,
+                  0.3833
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.3133,
+              "ci95": [
+                0.2633,
+                0.3633
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": {
+                "estimate": 4.455,
+                "ci95": [
+                  4.2525,
+                  4.6575
+                ],
+                "nInGrid": 300
+              },
+              "pairedAreaToTargetP80DifferenceKm2": {
+                "estimate": 4.86,
+                "ci95": [
+                  4.86,
+                  4.86
+                ],
+                "nInGrid": 300
+              },
+              "top3Rate": {
+                "estimate": -0.5833,
+                "ci95": [
+                  -0.64,
+                  -0.52
+                ]
+              },
+              "fixedAreaRate": {
+                "0.5": {
+                  "estimate": -0.5533,
+                  "ci95": [
+                    -0.6167,
+                    -0.49
+                  ]
+                },
+                "1.0": {
+                  "estimate": -0.62,
+                  "ci95": [
+                    -0.6733,
+                    -0.5567
+                  ]
+                },
+                "2.0": {
+                  "estimate": -0.67,
+                  "ci95": [
+                    -0.72,
+                    -0.6133
+                  ]
+                }
+              }
+            }
+          },
+          "near_to_far": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 0.2025,
+                "ci95": [
+                  0.2025,
+                  0.2025
+                ]
+              },
+              "p80": {
+                "estimate": 0.2025,
+                "ci95": [
+                  0.2025,
+                  0.405
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 0.81,
+                "ci95": [
+                  0.81,
+                  0.81
+                ]
+              },
+              "mass80Median": {
+                "estimate": 2.43,
+                "ci95": [
+                  2.43,
+                  2.43
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.8567,
+                "ci95": [
+                  0.82,
+                  0.8933
+                ]
+              },
+              "1.0": {
+                "estimate": 0.9467,
+                "ci95": [
+                  0.9167,
+                  0.97
+                ]
+              },
+              "2.0": {
+                "estimate": 1.0,
+                "ci95": [
+                  1.0,
+                  1.0
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.8967,
+              "ci95": [
+                0.8633,
+                0.93
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": null,
+              "pairedAreaToTargetP80DifferenceKm2": null,
+              "top3Rate": null,
+              "fixedAreaRate": {}
+            }
+          }
+        }
+      },
+      "30": {
+        "n": 300,
+        "gridOutsideRate": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "methods": {
+          "spm": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 0.2025,
+                "ci95": [
+                  0.2025,
+                  0.2025
+                ]
+              },
+              "p80": {
+                "estimate": 1.0125,
+                "ci95": [
+                  0.81,
+                  1.62
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 0.81,
+                "ci95": [
+                  0.81,
+                  0.81
+                ]
+              },
+              "mass80Median": {
+                "estimate": 2.835,
+                "ci95": [
+                  2.835,
+                  2.835
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.6867,
+                "ci95": [
+                  0.63,
+                  0.74
+                ]
+              },
+              "1.0": {
+                "estimate": 0.7967,
+                "ci95": [
+                  0.7467,
+                  0.8467
+                ]
+              },
+              "2.0": {
+                "estimate": 0.8633,
+                "ci95": [
+                  0.8233,
+                  0.9
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.7267,
+              "ci95": [
+                0.6733,
+                0.7767
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": {
+                "estimate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "nInGrid": 300
+              },
+              "pairedAreaToTargetP80DifferenceKm2": {
+                "estimate": 0.405,
+                "ci95": [
+                  0.0,
+                  0.6075
+                ],
+                "nInGrid": 300
+              },
+              "top3Rate": {
+                "estimate": -0.0367,
+                "ci95": [
+                  -0.0833,
+                  0.0133
+                ]
+              },
+              "fixedAreaRate": {
+                "0.5": {
+                  "estimate": 0.0067,
+                  "ci95": [
+                    -0.0367,
+                    0.0467
+                  ]
+                },
+                "1.0": {
+                  "estimate": -0.0633,
+                  "ci95": [
+                    -0.1067,
+                    -0.0133
+                  ]
+                },
+                "2.0": {
+                  "estimate": -0.1333,
+                  "ci95": [
+                    -0.1733,
+                    -0.0933
+                  ]
+                }
+              }
+            }
+          },
+          "old_sector": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 4.86,
+                "ci95": [
+                  4.6575,
+                  4.86
+                ]
+              },
+              "p80": {
+                "estimate": 5.265,
+                "ci95": [
+                  5.0625,
+                  5.4675
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 4.455,
+                "ci95": [
+                  4.455,
+                  4.455
+                ]
+              },
+              "mass80Median": {
+                "estimate": 5.8725,
+                "ci95": [
+                  5.8725,
+                  5.8725
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.2733,
+                "ci95": [
+                  0.2233,
+                  0.3267
+                ]
+              },
+              "1.0": {
+                "estimate": 0.31,
+                "ci95": [
+                  0.26,
+                  0.3633
+                ]
+              },
+              "2.0": {
+                "estimate": 0.3433,
+                "ci95": [
+                  0.2933,
+                  0.3967
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.2967,
+              "ci95": [
+                0.25,
+                0.35
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": {
+                "estimate": 4.455,
+                "ci95": [
+                  4.2525,
+                  4.6575
+                ],
+                "nInGrid": 300
+              },
+              "pairedAreaToTargetP80DifferenceKm2": {
+                "estimate": 4.86,
+                "ci95": [
+                  4.86,
+                  4.86
+                ],
+                "nInGrid": 300
+              },
+              "top3Rate": {
+                "estimate": -0.4667,
+                "ci95": [
+                  -0.5333,
+                  -0.3967
+                ]
+              },
+              "fixedAreaRate": {
+                "0.5": {
+                  "estimate": -0.4067,
+                  "ci95": [
+                    -0.48,
+                    -0.3333
+                  ]
+                },
+                "1.0": {
+                  "estimate": -0.55,
+                  "ci95": [
+                    -0.6167,
+                    -0.49
+                  ]
+                },
+                "2.0": {
+                  "estimate": -0.6533,
+                  "ci95": [
+                    -0.7067,
+                    -0.6
+                  ]
+                }
+              }
+            }
+          },
+          "near_to_far": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 0.2025,
+                "ci95": [
+                  0.2025,
+                  0.2025
+                ]
+              },
+              "p80": {
+                "estimate": 0.81,
+                "ci95": [
+                  0.6075,
+                  0.81
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 1.4175,
+                "ci95": [
+                  1.4175,
+                  1.4175
+                ]
+              },
+              "mass80Median": {
+                "estimate": 5.0625,
+                "ci95": [
+                  5.0625,
+                  5.0625
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.68,
+                "ci95": [
+                  0.6267,
+                  0.73
+                ]
+              },
+              "1.0": {
+                "estimate": 0.86,
+                "ci95": [
+                  0.8167,
+                  0.9
+                ]
+              },
+              "2.0": {
+                "estimate": 0.9967,
+                "ci95": [
+                  0.99,
+                  1.0
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.7633,
+              "ci95": [
+                0.7133,
+                0.8133
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": null,
+              "pairedAreaToTargetP80DifferenceKm2": null,
+              "top3Rate": null,
+              "fixedAreaRate": {}
+            }
+          }
+        }
+      },
+      "60": {
+        "n": 300,
+        "gridOutsideRate": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "methods": {
+          "spm": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 0.6075,
+                "ci95": [
+                  0.405,
+                  0.81
+                ]
+              },
+              "p80": {
+                "estimate": 1.8225,
+                "ci95": [
+                  1.4175,
+                  2.43
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 1.215,
+                "ci95": [
+                  1.215,
+                  1.215
+                ]
+              },
+              "mass80Median": {
+                "estimate": 5.67,
+                "ci95": [
+                  5.67,
+                  5.67
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.45,
+                "ci95": [
+                  0.3967,
+                  0.5067
+                ]
+              },
+              "1.0": {
+                "estimate": 0.62,
+                "ci95": [
+                  0.5633,
+                  0.6733
+                ]
+              },
+              "2.0": {
+                "estimate": 0.8033,
+                "ci95": [
+                  0.7567,
+                  0.85
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.5267,
+              "ci95": [
+                0.4667,
+                0.58
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": {
+                "estimate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "nInGrid": 300
+              },
+              "pairedAreaToTargetP80DifferenceKm2": {
+                "estimate": 0.81,
+                "ci95": [
+                  0.405,
+                  1.4175
+                ],
+                "nInGrid": 300
+              },
+              "top3Rate": {
+                "estimate": -0.0633,
+                "ci95": [
+                  -0.1133,
+                  -0.01
+                ]
+              },
+              "fixedAreaRate": {
+                "0.5": {
+                  "estimate": -0.0433,
+                  "ci95": [
+                    -0.09,
+                    0.0
+                  ]
+                },
+                "1.0": {
+                  "estimate": -0.0733,
+                  "ci95": [
+                    -0.1267,
+                    -0.0167
+                  ]
+                },
+                "2.0": {
+                  "estimate": -0.1467,
+                  "ci95": [
+                    -0.1933,
+                    -0.1033
+                  ]
+                }
+              }
+            }
+          },
+          "old_sector": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 4.86,
+                "ci95": [
+                  4.86,
+                  5.0625
+                ]
+              },
+              "p80": {
+                "estimate": 5.67,
+                "ci95": [
+                  5.4675,
+                  5.67
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 4.86,
+                "ci95": [
+                  4.455,
+                  4.86
+                ]
+              },
+              "mass80Median": {
+                "estimate": 7.4925,
+                "ci95": [
+                  7.4925,
+                  7.4925
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.22,
+                "ci95": [
+                  0.1733,
+                  0.2667
+                ]
+              },
+              "1.0": {
+                "estimate": 0.2633,
+                "ci95": [
+                  0.2167,
+                  0.3133
+                ]
+              },
+              "2.0": {
+                "estimate": 0.32,
+                "ci95": [
+                  0.2667,
+                  0.37
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.2467,
+              "ci95": [
+                0.2,
+                0.2933
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": {
+                "estimate": 4.455,
+                "ci95": [
+                  4.2525,
+                  4.455
+                ],
+                "nInGrid": 300
+              },
+              "pairedAreaToTargetP80DifferenceKm2": {
+                "estimate": 4.86,
+                "ci95": [
+                  4.86,
+                  4.86
+                ],
+                "nInGrid": 300
+              },
+              "top3Rate": {
+                "estimate": -0.3433,
+                "ci95": [
+                  -0.4133,
+                  -0.2733
+                ]
+              },
+              "fixedAreaRate": {
+                "0.5": {
+                  "estimate": -0.2733,
+                  "ci95": [
+                    -0.3333,
+                    -0.2033
+                  ]
+                },
+                "1.0": {
+                  "estimate": -0.43,
+                  "ci95": [
+                    -0.5,
+                    -0.3633
+                  ]
+                },
+                "2.0": {
+                  "estimate": -0.63,
+                  "ci95": [
+                    -0.6867,
+                    -0.5733
+                  ]
+                }
+              }
+            }
+          },
+          "near_to_far": {
+            "areaToTargetKm2": {
+              "p50": {
+                "estimate": 0.6075,
+                "ci95": [
+                  0.405,
+                  0.6075
+                ]
+              },
+              "p80": {
+                "estimate": 1.215,
+                "ci95": [
+                  1.0125,
+                  1.4175
+                ]
+              },
+              "note": "网格外样本视为未找到，分位数达到未找到比例时为 null。"
+            },
+            "areaToCaptureModelMassKm2": {
+              "mass50Median": {
+                "estimate": 1.62,
+                "ci95": [
+                  1.62,
+                  1.62
+                ]
+              },
+              "mass80Median": {
+                "estimate": 7.0875,
+                "ci95": [
+                  7.0875,
+                  7.0875
+                ]
+              }
+            },
+            "fixedAreaHitRate": {
+              "0.5": {
+                "estimate": 0.4933,
+                "ci95": [
+                  0.4333,
+                  0.55
+                ]
+              },
+              "1.0": {
+                "estimate": 0.6933,
+                "ci95": [
+                  0.6367,
+                  0.74
+                ]
+              },
+              "2.0": {
+                "estimate": 0.95,
+                "ci95": [
+                  0.9233,
+                  0.9767
+                ]
+              }
+            },
+            "top3HitRate": {
+              "estimate": 0.59,
+              "ci95": [
+                0.5367,
+                0.6433
+              ]
+            },
+            "pairedDifferenceVsNearToFar": {
+              "pairedAreaToTargetMedianDifferenceKm2": null,
+              "pairedAreaToTargetP80DifferenceKm2": null,
+              "top3Rate": null,
+              "fixedAreaRate": {}
+            }
+          }
+        }
+      }
+    }
+  },
+  "ablationsAt30Min": {
+    "recorded_route": {
+      "full": {
+        "n": 300,
+        "foundWithin1Km2": {
+          "estimate": 0.3566666666666667,
+          "ci95": [
+            0.3033,
+            0.41
+          ]
+        },
+        "top3HitRate": {
+          "estimate": 0.24,
+          "ci95": [
+            0.1933,
+            0.29
+          ]
+        },
+        "areaToTargetKm2": {
+          "p50": 1.4175,
+          "p80": 4.05,
+          "foundOnlyMedian": 1.4175
+        },
+        "pairedDifferenceVsFull": null
+      },
+      "without_anchor": {
+        "n": 300,
+        "foundWithin1Km2": {
+          "estimate": 0.3566666666666667,
+          "ci95": [
+            0.3033,
+            0.41
+          ]
+        },
+        "top3HitRate": {
+          "estimate": 0.24,
+          "ci95": [
+            0.1933,
+            0.29
+          ]
+        },
+        "areaToTargetKm2": {
+          "p50": 1.4175,
+          "p80": 3.645,
+          "foundOnlyMedian": 1.4175
+        },
+        "pairedDifferenceVsFull": {
+          "foundWithin1Km2Rate": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "top3HitRate": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "areaToTargetMedianKm2": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "nInGrid": 300
+          }
+        }
+      },
+      "without_route": {
+        "n": 300,
+        "foundWithin1Km2": {
+          "estimate": 0.3566666666666667,
+          "ci95": [
+            0.3033,
+            0.4133
+          ]
+        },
+        "top3HitRate": {
+          "estimate": 0.24,
+          "ci95": [
+            0.1933,
+            0.29
+          ]
+        },
+        "areaToTargetKm2": {
+          "p50": 1.4175,
+          "p80": 4.05,
+          "foundOnlyMedian": 1.4175
+        },
+        "pairedDifferenceVsFull": {
+          "foundWithin1Km2Rate": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "top3HitRate": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "areaToTargetMedianKm2": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "nInGrid": 300
+          }
+        }
+      },
+      "without_poi": {
+        "n": 300,
+        "foundWithin1Km2": {
+          "estimate": 0.30666666666666664,
+          "ci95": [
+            0.2533,
+            0.3633
+          ]
+        },
+        "top3HitRate": {
+          "estimate": 0.2,
+          "ci95": [
+            0.1567,
+            0.2467
+          ]
+        },
+        "areaToTargetKm2": {
+          "p50": 1.62,
+          "p80": 4.05,
+          "foundOnlyMedian": 1.62
+        },
+        "pairedDifferenceVsFull": {
+          "foundWithin1Km2Rate": {
+            "estimate": -0.05,
+            "ci95": [
+              -0.0767,
+              -0.0267
+            ]
+          },
+          "top3HitRate": {
+            "estimate": -0.04,
+            "ci95": [
+              -0.07,
+              -0.01
+            ]
+          },
+          "areaToTargetMedianKm2": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "nInGrid": 300
+          }
+        }
+      },
+      "without_direction": {
+        "n": 300,
+        "foundWithin1Km2": {
+          "estimate": 0.22,
+          "ci95": [
+            0.1733,
+            0.27
+          ]
+        },
+        "top3HitRate": {
+          "estimate": 0.22,
+          "ci95": [
+            0.1733,
+            0.2667
+          ]
+        },
+        "areaToTargetKm2": {
+          "p50": 2.025,
+          "p80": 4.05,
+          "foundOnlyMedian": 2.025
+        },
+        "pairedDifferenceVsFull": {
+          "foundWithin1Km2Rate": {
+            "estimate": -0.1367,
+            "ci95": [
+              -0.1833,
+              -0.0967
+            ]
+          },
+          "top3HitRate": {
+            "estimate": -0.02,
+            "ci95": [
+              -0.0733,
+              0.03
+            ]
+          },
+          "areaToTargetMedianKm2": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.2025
+            ],
+            "nInGrid": 300
+          }
+        }
+      }
+    },
+    "synthetic_direction": {
+      "full": {
+        "n": 300,
+        "foundWithin1Km2": {
+          "estimate": 0.36,
+          "ci95": [
+            0.3033,
+            0.4167
+          ]
+        },
+        "top3HitRate": {
+          "estimate": 0.31333333333333335,
+          "ci95": [
+            0.26,
+            0.3667
+          ]
+        },
+        "areaToTargetKm2": {
+          "p50": 1.215,
+          "p80": 2.025,
+          "foundOnlyMedian": 1.215
+        },
+        "pairedDifferenceVsFull": null
+      },
+      "without_anchor": {
+        "n": 300,
+        "foundWithin1Km2": {
+          "estimate": 0.36,
+          "ci95": [
+            0.3067,
+            0.4133
+          ]
+        },
+        "top3HitRate": {
+          "estimate": 0.32,
+          "ci95": [
+            0.27,
+            0.37
+          ]
+        },
+        "areaToTargetKm2": {
+          "p50": 1.215,
+          "p80": 2.2275,
+          "foundOnlyMedian": 1.215
+        },
+        "pairedDifferenceVsFull": {
+          "foundWithin1Km2Rate": {
+            "estimate": 0.0,
+            "ci95": [
+              -0.0233,
+              0.0233
+            ]
+          },
+          "top3HitRate": {
+            "estimate": 0.0067,
+            "ci95": [
+              -0.02,
+              0.0333
+            ]
+          },
+          "areaToTargetMedianKm2": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "nInGrid": 300
+          }
+        }
+      },
+      "without_route": {
+        "n": 300,
+        "foundWithin1Km2": {
+          "estimate": 0.36333333333333334,
+          "ci95": [
+            0.31,
+            0.4167
+          ]
+        },
+        "top3HitRate": {
+          "estimate": 0.31,
+          "ci95": [
+            0.26,
+            0.3633
+          ]
+        },
+        "areaToTargetKm2": {
+          "p50": 1.215,
+          "p80": 2.2275,
+          "foundOnlyMedian": 1.215
+        },
+        "pairedDifferenceVsFull": {
+          "foundWithin1Km2Rate": {
+            "estimate": 0.0033,
+            "ci95": [
+              -0.01,
+              0.0167
+            ]
+          },
+          "top3HitRate": {
+            "estimate": -0.0033,
+            "ci95": [
+              -0.0233,
+              0.0133
+            ]
+          },
+          "areaToTargetMedianKm2": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "nInGrid": 300
+          }
+        }
+      },
+      "without_poi": {
+        "n": 300,
+        "foundWithin1Km2": {
+          "estimate": 0.36,
+          "ci95": [
+            0.31,
+            0.4133
+          ]
+        },
+        "top3HitRate": {
+          "estimate": 0.31333333333333335,
+          "ci95": [
+            0.2633,
+            0.3667
+          ]
+        },
+        "areaToTargetKm2": {
+          "p50": 1.215,
+          "p80": 2.025,
+          "foundOnlyMedian": 1.215
+        },
+        "pairedDifferenceVsFull": {
+          "foundWithin1Km2Rate": {
+            "estimate": 0.0,
+            "ci95": [
+              -0.0133,
+              0.0133
+            ]
+          },
+          "top3HitRate": {
+            "estimate": 0.0,
+            "ci95": [
+              -0.0133,
+              0.0133
+            ]
+          },
+          "areaToTargetMedianKm2": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "nInGrid": 300
+          }
+        }
+      },
+      "without_direction": {
+        "n": 300,
+        "foundWithin1Km2": {
+          "estimate": 0.12666666666666668,
+          "ci95": [
+            0.09,
+            0.1667
+          ]
+        },
+        "top3HitRate": {
+          "estimate": 0.10333333333333333,
+          "ci95": [
+            0.07,
+            0.1367
+          ]
+        },
+        "areaToTargetKm2": {
+          "p50": 1.8225,
+          "p80": 3.24,
+          "foundOnlyMedian": 1.8225
+        },
+        "pairedDifferenceVsFull": {
+          "foundWithin1Km2Rate": {
+            "estimate": -0.2333,
+            "ci95": [
+              -0.2833,
+              -0.1833
+            ]
+          },
+          "top3HitRate": {
+            "estimate": -0.21,
+            "ci95": [
+              -0.2567,
+              -0.16
+            ]
+          },
+          "areaToTargetMedianKm2": {
+            "estimate": 0.6075,
+            "ci95": [
+              0.405,
+              0.81
+            ],
+            "nInGrid": 300
+          }
+        }
+      }
+    },
+    "random_walk": {
+      "full": {
+        "n": 300,
+        "foundWithin1Km2": {
+          "estimate": 0.7966666666666666,
+          "ci95": [
+            0.75,
+            0.84
+          ]
+        },
+        "top3HitRate": {
+          "estimate": 0.7266666666666667,
+          "ci95": [
+            0.6733,
+            0.7767
+          ]
+        },
+        "areaToTargetKm2": {
+          "p50": 0.2025,
+          "p80": 1.0125,
+          "foundOnlyMedian": 0.2025
+        },
+        "pairedDifferenceVsFull": null
+      },
+      "without_anchor": {
+        "n": 300,
+        "foundWithin1Km2": {
+          "estimate": 0.7966666666666666,
+          "ci95": [
+            0.75,
+            0.8433
+          ]
+        },
+        "top3HitRate": {
+          "estimate": 0.7266666666666667,
+          "ci95": [
+            0.6767,
+            0.7767
+          ]
+        },
+        "areaToTargetKm2": {
+          "p50": 0.2025,
+          "p80": 1.0125,
+          "foundOnlyMedian": 0.2025
+        },
+        "pairedDifferenceVsFull": {
+          "foundWithin1Km2Rate": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "top3HitRate": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "areaToTargetMedianKm2": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "nInGrid": 300
+          }
+        }
+      },
+      "without_route": {
+        "n": 300,
+        "foundWithin1Km2": {
+          "estimate": 0.7966666666666666,
+          "ci95": [
+            0.7533,
+            0.8433
+          ]
+        },
+        "top3HitRate": {
+          "estimate": 0.7266666666666667,
+          "ci95": [
+            0.6733,
+            0.7767
+          ]
+        },
+        "areaToTargetKm2": {
+          "p50": 0.2025,
+          "p80": 1.0125,
+          "foundOnlyMedian": 0.2025
+        },
+        "pairedDifferenceVsFull": {
+          "foundWithin1Km2Rate": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "top3HitRate": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "areaToTargetMedianKm2": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "nInGrid": 300
+          }
+        }
+      },
+      "without_poi": {
+        "n": 300,
+        "foundWithin1Km2": {
+          "estimate": 0.8033333333333333,
+          "ci95": [
+            0.7567,
+            0.8467
+          ]
+        },
+        "top3HitRate": {
+          "estimate": 0.7366666666666667,
+          "ci95": [
+            0.6867,
+            0.7833
+          ]
+        },
+        "areaToTargetKm2": {
+          "p50": 0.2025,
+          "p80": 0.81,
+          "foundOnlyMedian": 0.2025
+        },
+        "pairedDifferenceVsFull": {
+          "foundWithin1Km2Rate": {
+            "estimate": 0.0067,
+            "ci95": [
+              -0.0133,
+              0.03
+            ]
+          },
+          "top3HitRate": {
+            "estimate": 0.01,
+            "ci95": [
+              -0.0133,
+              0.03
+            ]
+          },
+          "areaToTargetMedianKm2": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "nInGrid": 300
+          }
+        }
+      },
+      "without_direction": {
+        "n": 300,
+        "foundWithin1Km2": {
+          "estimate": 0.85,
+          "ci95": [
+            0.81,
+            0.89
+          ]
+        },
+        "top3HitRate": {
+          "estimate": 0.76,
+          "ci95": [
+            0.71,
+            0.8033
+          ]
+        },
+        "areaToTargetKm2": {
+          "p50": 0.2025,
+          "p80": 0.81,
+          "foundOnlyMedian": 0.2025
+        },
+        "pairedDifferenceVsFull": {
+          "foundWithin1Km2Rate": {
+            "estimate": 0.0533,
+            "ci95": [
+              0.01,
+              0.0967
+            ]
+          },
+          "top3HitRate": {
+            "estimate": 0.0333,
+            "ci95": [
+              -0.01,
+              0.0733
+            ]
+          },
+          "areaToTargetMedianKm2": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "nInGrid": 300
+          }
+        }
+      }
+    }
+  },
+  "mismatch": {
+    "full": {
+      "n": 300,
+      "foundWithin1Km2": {
+        "estimate": 0.36,
+        "ci95": [
+          0.31,
+          0.4167
+        ]
+      },
+      "top3HitRate": {
+        "estimate": 0.31333333333333335,
+        "ci95": [
+          0.2667,
+          0.3667
+        ]
+      },
+      "areaToTargetKm2": {
+        "p50": 1.215,
+        "p80": 2.025,
+        "foundOnlyMedian": 1.215
+      },
+      "pairedDifferenceVsFull": null
+    },
+    "wrong_anchor_on_synthetic_direction": {
+      "n": 300,
+      "foundWithin1Km2": {
+        "estimate": 0.38666666666666666,
+        "ci95": [
+          0.3333,
+          0.44
+        ]
+      },
+      "top3HitRate": {
+        "estimate": 0.32,
+        "ci95": [
+          0.2667,
+          0.3733
+        ]
+      },
+      "areaToTargetKm2": {
+        "p50": 1.215,
+        "p80": 2.43,
+        "foundOnlyMedian": 1.215
+      },
+      "pairedDifferenceVsFull": {
+        "foundWithin1Km2Rate": {
+          "estimate": 0.0267,
+          "ci95": [
+            -0.0067,
+            0.06
+          ]
+        },
+        "top3HitRate": {
+          "estimate": 0.0067,
+          "ci95": [
+            -0.0233,
+            0.0333
+          ]
+        },
+        "areaToTargetMedianKm2": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "nInGrid": 300
+        }
+      }
+    }
+  }
+}

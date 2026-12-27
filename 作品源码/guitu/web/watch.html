@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>归途雷达 · 智能手表表盘（概念演示）</title>
+  <meta name="theme-color" content="#060a12">
+  <link rel="manifest" href="/web/manifest.webmanifest">
+  <link rel="icon" href="/web/icons/icon-192.png">
+  <link rel="stylesheet" href="/web/watch.css">
+</head>
+<body class="watch-page">
+  <main class="watch-stage">
+    <div class="concept-banner">
+      <span class="concept-pill">概念演示 · 原型用网页模拟手表</span>
+      <p class="concept-sub">未接入真实硬件 · 量产路径对接高德开放平台「智能手表」解决方案</p>
+    </div>
+
+    <div class="watch-rig">
+      <div class="strap strap-top" aria-hidden="true"></div>
+      <div class="watch-bezel" id="watchBezel" data-level="waiting">
+        <span class="crown" aria-hidden="true"></span>
+        <span class="side-btn" aria-hidden="true"></span>
+
+        <div class="watch-dial" id="watchDial" role="region" aria-label="智能手表表盘模拟器">
+          <div class="dial-top">
+            <span class="tele-sig" id="watchSignal" title="通信信号">
+              <i class="sig-bars" aria-hidden="true"><span></span><span></span><span></span></i>
+              <b id="watchSignalText">—</b>
+            </span>
+            <span class="tele-clock" id="watchClock">--:--</span>
+            <span class="tele-bat" id="watchBattery" title="手表电量">
+              <span class="bat-shell" aria-hidden="true"><i id="watchBatFill"></i></span>
+              <b id="watchBatText">--%</b>
+            </span>
+          </div>
+
+          <div class="dial-tags">
+            <span class="status-tag" id="watchStatusTag">等待连接</span>
+            <span class="vib-tag" id="watchVibrateTag" hidden>震动提醒</span>
+            <span class="wear-tag" id="watchWearTag" hidden>未佩戴</span>
+          </div>
+
+          <div class="dial-center">
+            <div class="arrow-stage" id="watchArrowWrap" aria-hidden="true">
+              <div class="arrow-ring"></div>
+              <svg class="arrow-svg" id="watchArrowSvg" viewBox="0 0 64 64" fill="none">
+                <path d="M32 10 L50 30 L39 30 L39 54 L25 54 L25 30 L14 30 Z" fill="currentColor"/>
+              </svg>
+              <svg class="emblem-svg" id="watchEmblemSvg" viewBox="0 0 64 64" fill="none" hidden>
+                <path d="M32 8 L50 16 V31 C50 43.5 42.3 53.5 32 57 C21.7 53.5 14 43.5 14 31 V16 L32 8 Z" stroke="currentColor" stroke-width="3.2" fill="currentColor" fill-opacity="0.14"/>
+                <path d="M24 32 L30 38 L41 25" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h1 class="dial-text" id="watchText">等待手表数据</h1>
+            <p class="dial-sub" id="watchSub">正在同步守护状态…</p>
+          </div>
+
+          <div class="dial-bottom">
+            <button type="button" class="sos-btn" id="sosBtn" aria-label="长按 3 秒触发 SOS 求助">
+              <svg class="sos-ring" viewBox="0 0 88 88" aria-hidden="true">
+                <circle class="sos-track" cx="44" cy="44" r="39"/>
+                <circle class="sos-progress" id="sosProgress" cx="44" cy="44" r="39"/>
+              </svg>
+              <span class="sos-core">
+                <b id="sosLabel">SOS</b>
+                <small id="sosHint">长按 3 秒</small>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="strap strap-bot" aria-hidden="true"></div>
+    </div>
+
+    <section class="watch-meta-card" aria-label="穿戴设备信息">
+      <div class="meta-row">
+        <span id="watchModel">高德智能守护手表（概念）</span>
+        <code id="watchCode">—</code>
+      </div>
+      <div class="meta-row muted">
+        <span id="watchLocate">定位方式：—</span>
+        <span id="watchReport">最后上报：—</span>
+      </div>
+      <div class="unbound-guide" id="watchUnboundGuide" hidden>
+        <span>当前手表未绑定，请在守护指挥台「智能手表」卡片中点击绑定。</span>
+        <a href="/guard">前往守护指挥台 →</a>
+      </div>
+      <div class="watch-alerts" id="watchAlerts" hidden></div>
+    </section>
+
+    <nav class="watch-nav" aria-label="页面导航">
+      <a href="/guard">守护指挥台</a>
+      <a href="/elder">老人手机端</a>
+      <a href="/">返回首页</a>
+    </nav>
+
+    <div class="watch-toast" id="watchToast" role="status" aria-live="polite" hidden></div>
+  </main>
+
+  <script src="/web/watch.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>寻人协查卡 · 归途雷达</title>
+  <meta name="theme-color" content="#eef1f5">
+  <meta name="robots" content="noindex">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/web/icons/icon-192.png">
+  <link rel="stylesheet" href="/web/card.css">
+</head>
+<body data-phase="loading">
+  <!-- 屏幕工具栏（打印时隐藏） -->
+  <header class="tools no-print">
+    <a class="back" href="/guard" title="回到守护指挥台">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>守护指挥台</span>
+    </a>
+    <p class="tools-status" id="toolsStatus" role="status">正在读取守护状态…</p>
+    <div class="tools-actions">
+      <button type="button" class="btn" id="btnCopy">复制文字</button>
+      <button type="button" class="btn" id="btnShare" hidden>分享</button>
+      <button type="button" class="btn" id="btnPublish">生成 24 小时分享链接</button>
+      <button type="button" class="btn" id="btnRevoke" hidden>撤回链接</button>
+      <button type="button" class="btn primary" id="btnPrint">打印 / 存为 PDF</button>
+    </div>
+  </header>
+
+  <main class="sheet" id="sheet" hidden>
+    <section class="band" id="band">
+      <div class="band-l">
+        <span class="band-kicker" id="bandKicker">寻人协查</span>
+        <h1 id="bandTitle">请帮忙寻找这位老人</h1>
+      </div>
+      <div class="band-r">
+        <b id="bandState">疑似走失</b>
+        <span id="bandTime"></span>
+      </div>
+    </section>
+    <p class="share-expiry" id="shareExpiry" hidden></p>
+    <p class="band-note" id="bandNote" hidden></p>
+
+    <section class="who">
+      <figure class="photo" id="photo">
+        <img id="photoImg" alt="" hidden>
+        <span class="photo-initial" id="photoInitial" aria-hidden="true">?</span>
+        <figcaption class="photo-cap" id="photoCap">未附照片</figcaption>
+        <span class="photo-watermark" aria-hidden="true">归途雷达 · 协查专用</span>
+        <div class="photo-tools no-print">
+          <button type="button" class="link" id="photoBtn">添加近照</button>
+          <button type="button" class="link" id="photoDel" hidden>移除</button>
+        </div>
+        <input type="file" id="photoInput" accept="image/*" hidden>
+      </figure>
+      <div class="who-main">
+        <h2><span id="name">—</span><small id="basic"></small></h2>
+        <p class="cond" id="cond"></p>
+        <dl class="traits">
+          <div><dt>穿着</dt><dd id="clothing">—</dd></div>
+          <div><dt>特征</dt><dd id="features">—</dd></div>
+          <div><dt>家住</dt><dd id="homeName">—</dd></div>
+        </dl>
+      </div>
+      <div class="stamp" id="stamp" hidden><b id="stampText">已找到</b><small>请停止转发</small></div>
+    </section>
+
+    <section class="where">
+      <div class="where-text">
+        <div class="seen" id="seen">
+          <h3 id="seenTitle">最后出现</h3>
+          <p class="when"><b id="lastTime">--:--</b><span id="lastDate"></span></p>
+          <p class="addr" id="lastAddr"></p>
+          <p class="hint" id="lastHint"></p>
+          <ul class="facts" id="facts"></ul>
+        </div>
+        <div class="look-box">
+          <h3 id="lookTitle">请先去这些地方找</h3>
+          <ol class="look" id="look"></ol>
+        </div>
+      </div>
+      <div class="where-map">
+        <div class="map" id="map" role="img" aria-label="最后位置与优先搜寻区域地图"></div>
+        <ul class="legend" id="legend"></ul>
+      </div>
+    </section>
+
+    <section class="help">
+      <h3 id="helpTitle">如果您看到他</h3>
+      <ol class="tips" id="tips"></ol>
+    </section>
+
+    <section class="contact">
+      <div class="contact-main">
+        <span class="contact-k">请立即联系家属</span>
+        <a class="phone" id="phone" href="#">—</a>
+        <span class="contact-who" id="familyWho"></span>
+      </div>
+      <p class="contact-alt">联系不上家属，或老人身体不适<br>请拨打 <b>110</b> 报警 / <b>120</b> 急救</p>
+    </section>
+
+    <footer class="sheet-foot">
+      <span id="genTime"></span>
+      <span>本卡由家属手动生成、手动转发，系统不会自动对外发布老人信息；找到后请停止转发。<em class="sheet-brand">归途雷达 · 底图与地点数据来自高德地图</em></span>
+    </footer>
+  </main>
+
+  <!-- 尚未开启守护 / 读取失败 -->
+  <section class="empty" id="empty" hidden>
+    <h1 id="emptyTitle">还没有可用的协查卡</h1>
+    <p id="emptyText">请先在守护指挥台设置家的位置与老人档案。</p>
+    <a class="btn primary" href="/guard">打开守护指挥台</a>
+  </section>
+
+  <!-- 手机底部操作条 -->
+  <nav class="dock no-print" id="dock" hidden>
+    <a class="btn call" id="dockCall" href="#">打电话</a>
+    <button type="button" class="btn" id="dockCopy">复制转发</button>
+    <button type="button" class="btn" id="dockPrint">打印</button>
+  </nav>
+
+  <div class="toast no-print" id="toast" role="status" hidden></div>
+
+  <!-- 复制失败时的兜底：手动复制 -->
+  <dialog class="copy-dlg no-print" id="copyDlg">
+    <h3>长按或全选后复制</h3>
+    <textarea id="copyText" rows="12" readonly></textarea>
+    <form method="dialog"><button class="btn primary">好了</button></form>
+  </dialog>
+
+  <script src="/web/map.js"></script>
+  <script src="/web/card.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>

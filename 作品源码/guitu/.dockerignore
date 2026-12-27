@@ -1,0 +1,9 @@
+config.json
+certs/
+deploy/
+data/guard_state*.json
+data/quota.json
+data/sessions/
+__pycache__/
+_backup*/
+.claude/

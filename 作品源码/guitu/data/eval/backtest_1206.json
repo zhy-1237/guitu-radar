@@ -1,0 +1,2015 @@
+{
+  "version": 1,
+  "generated_by": "tools/eval_backtest.py",
+  "risk_model": "risk.py（冻结；WRI-2.0）",
+  "replay_granularity": "1分钟",
+  "fixed_start_time": "2026-12-06T17:33:00+08:00",
+  "source": {
+    "route": "demo_snapshot.json meta.sim_path；一键演示固定演示剧本路线，不是真机录制轨迹",
+    "map_data": "demo_snapshot.json 中 2026-12-06 录制的高德数据",
+    "weather": {
+      "weather": "大雪",
+      "temperature": "0",
+      "winddirection": "东北",
+      "windpower": "4",
+      "humidity": "92",
+      "reporttime": "2026-12-06 17:09:16",
+      "city": "朝阳区"
+    }
+  },
+  "assumptions": {
+    "walking_speed_m_per_minute": 100.0,
+    "battery_percent": 100,
+    "hard_rule": "距家≥2倍安全半径且已在安全区外",
+    "top_factors": "当分钟 WRI 因子得分前三（正分）"
+  },
+  "original": {
+    "name": "原演示剧本轨迹（12-06 录制路线）",
+    "upgraded": true,
+    "triggered_by": "WRI",
+    "trigger_minute": 17,
+    "trigger_time": "2026-12-06 17:50",
+    "wri_peak": 75,
+    "wri_peak_minute": 25,
+    "first_wri_ge_60_minute": 17,
+    "first_wri_ge_60_time": "2026-12-06 17:50",
+    "first_hard_rule_minute": 20,
+    "first_hard_rule_time": "2026-12-06 17:53",
+    "minutes_difference_wri_minus_hard": -3,
+    "minute_rows": [
+      {
+        "minute": 0,
+        "time": "2026-12-06 17:33",
+        "location": "116.470400,39.995200",
+        "distance_m": 0,
+        "wri": 0,
+        "top_factors": [],
+        "hard_rule": false,
+        "escalate": false
+      },
+      {
+        "minute": 1,
+        "time": "2026-12-06 17:34",
+        "location": "116.470623,39.994897",
+        "distance_m": 39,
+        "wri": 0,
+        "top_factors": [],
+        "hard_rule": false,
+        "escalate": false
+      },
+      {
+        "minute": 2,
+        "time": "2026-12-06 17:35",
+        "location": "116.471528,39.995426",
+        "distance_m": 99,
+        "wri": 0,
+        "top_factors": [],
+        "hard_rule": false,
+        "escalate": false
+      },
+      {
+        "minute": 3,
+        "time": "2026-12-06 17:36",
+        "location": "116.472401,39.995984",
+        "distance_m": 191,
+        "wri": 0,
+        "top_factors": [],
+        "hard_rule": false,
+        "escalate": false
+      },
+      {
+        "minute": 4,
+        "time": "2026-12-06 17:37",
+        "location": "116.473395,39.996061",
+        "distance_m": 273,
+        "wri": 0,
+        "top_factors": [],
+        "hard_rule": false,
+        "escalate": false
+      },
+      {
+        "minute": 5,
+        "time": "2026-12-06 17:38",
+        "location": "116.474247,39.996528",
+        "distance_m": 359,
+        "wri": 0,
+        "top_factors": [],
+        "hard_rule": false,
+        "escalate": false
+      },
+      {
+        "minute": 6,
+        "time": "2026-12-06 17:39",
+        "location": "116.475150,39.997099",
+        "distance_m": 456,
+        "wri": 0,
+        "top_factors": [],
+        "hard_rule": false,
+        "escalate": false
+      },
+      {
+        "minute": 7,
+        "time": "2026-12-06 17:40",
+        "location": "116.476252,39.996941",
+        "distance_m": 535,
+        "wri": 0,
+        "top_factors": [],
+        "hard_rule": false,
+        "escalate": false
+      },
+      {
+        "minute": 8,
+        "time": "2026-12-06 17:41",
+        "location": "116.477142,39.996352",
+        "distance_m": 588,
+        "wri": 0,
+        "top_factors": [],
+        "hard_rule": false,
+        "escalate": false
+      },
+      {
+        "minute": 9,
+        "time": "2026-12-06 17:42",
+        "location": "116.478028,39.995759",
+        "distance_m": 653,
+        "wri": 0,
+        "top_factors": [],
+        "hard_rule": false,
+        "escalate": false
+      },
+      {
+        "minute": 10,
+        "time": "2026-12-06 17:43",
+        "location": "116.478925,39.995177",
+        "distance_m": 726,
+        "wri": 0,
+        "top_factors": [],
+        "hard_rule": false,
+        "escalate": false
+      },
+      {
+        "minute": 11,
+        "time": "2026-12-06 17:44",
+        "location": "116.479818,39.994590",
+        "distance_m": 805,
+        "wri": 38,
+        "top_factors": [
+          {
+            "name": "行进趋势",
+            "points": 12.0
+          },
+          {
+            "name": "天气",
+            "points": 10.0
+          },
+          {
+            "name": "时段",
+            "points": 8.0
+          }
+        ],
+        "hard_rule": false,
+        "escalate": false
+      },
+      {
+        "minute": 12,
+        "time": "2026-12-06 17:45",
+        "location": "116.480704,39.993997",
+        "distance_m": 888,
+        "wri": 42,
+        "top_factors": [
+          {
+            "name": "行进趋势",
+            "points": 12.0
+          },
+          {
+            "name": "天气",
+            "points": 10.0
+          },
+          {
+            "name": "时段",
+            "points": 8.0
+          }
+        ],
+        "hard_rule": false,
+        "escalate": false
+      },
+      {
+        "minute": 13,
+        "time": "2026-12-06 17:46",
+        "location": "116.481595,39.993410",
+        "distance_m": 974,
+        "wri": 46,
+        "top_factors": [
+          {
+            "name": "行进趋势",
+            "points": 12.0
+          },
+          {
+            "name": "天气",
+            "points": 10.0
+          },
+          {
+            "name": "时段",
+            "points": 8.0
+          }
+        ],
+        "hard_rule": false,
+        "escalate": false
+      },
+      {
+        "minute": 14,
+        "time": "2026-12-06 17:47",
+        "location": "116.482487,39.992822",
+        "distance_m": 1063,
+        "wri": 49,
+        "top_factors": [
+          {
+            "name": "行进趋势",
+            "points": 12.0
+          },
+          {
+            "name": "天气",
+            "points": 10.0
+          },
+          {
+            "name": "越界深度",
+            "points": 9.9
+          }
+        ],
+        "hard_rule": false,
+        "escalate": false
+      },
+      {
+        "minute": 15,
+        "time": "2026-12-06 17:48",
+        "location": "116.483394,39.992250",
+        "distance_m": 1155,
+        "wri": 53,
+        "top_factors": [
+          {
+            "name": "越界深度",
+            "points": 13.3
+          },
+          {
+            "name": "行进趋势",
+            "points": 12.0
+          },
+          {
+            "name": "天气",
+            "points": 10.0
+          }
+        ],
+        "hard_rule": false,
+        "escalate": false
+      },
+      {
+        "minute": 16,
+        "time": "2026-12-06 17:49",
+        "location": "116.484273,39.991650",
+        "distance_m": 1246,
+        "wri": 57,
+        "top_factors": [
+          {
+            "name": "越界深度",
+            "points": 16.7
+          },
+          {
+            "name": "行进趋势",
+            "points": 12.0
+          },
+          {
+            "name": "天气",
+            "points": 10.0
+          }
+        ],
+        "hard_rule": false,
+        "escalate": false
+      },
+      {
+        "minute": 17,
+        "time": "2026-12-06 17:50",
+        "location": "116.485161,39.991060",
+        "distance_m": 1339,
+        "wri": 61,
+        "top_factors": [
+          {
+            "name": "越界深度",
+            "points": 20.2
+          },
+          {
+            "name": "行进趋势",
+            "points": 12.0
+          },
+          {
+            "name": "天气",
+            "points": 10.0
+          }
+        ],
+        "hard_rule": false,
+        "escalate": true
+      },
+      {
+        "minute": 18,
+        "time": "2026-12-06 17:51",
+        "location": "116.486053,39.990473",
+        "distance_m": 1433,
+        "wri": 65,
+        "top_factors": [
+          {
+            "name": "越界深度",
+            "points": 23.7
+          },
+          {
+            "name": "行进趋势",
+            "points": 12.0
+          },
+          {
+            "name": "天气",
+            "points": 10.0
+          }
+        ],
+        "hard_rule": false,
+        "escalate": true
+      },
+      {
+        "minute": 19,
+        "time": "2026-12-06 17:52",
+        "location": "116.486942,39.989883",
+        "distance_m": 1528,
+        "wri": 68,
+        "top_factors": [
+          {
+            "name": "越界深度",
+            "points": 27.3
+          },
+          {
+            "name": "行进趋势",
+            "points": 12.0
+          },
+          {
+            "name": "天气",
+            "points": 10.0
+          }
+        ],
+        "hard_rule": false,
+        "escalate": true
+      },
+      {
+        "minute": 20,
+        "time": "2026-12-06 17:53",
+        "location": "116.487793,39.989266",
+        "distance_m": 1622,
+        "wri": 71,
+        "top_factors": [
+          {
+            "name": "越界深度",
+            "points": 30.0
+          },
+          {
+            "name": "行进趋势",
+            "points": 12.0
+          },
+          {
+            "name": "天气",
+            "points": 10.0
+          }
+        ],
+        "hard_rule": true,
+        "escalate": true
+      },
+      {
+        "minute": 21,
+        "time": "2026-12-06 17:54",
+        "location": "116.488558,39.988586",
+        "distance_m": 1713,
+        "wri": 72,
+        "top_factors": [
+          {
+            "name": "越界深度",
+            "points": 30.0
+          },
+          {
+            "name": "行进趋势",
+            "points": 12.0
+          },
+          {
+            "name": "天气",
+            "points": 10.0
+          }
+        ],
+        "hard_rule": true,
+        "escalate": true
+      },
+      {
+        "minute": 22,
+        "time": "2026-12-06 17:55",
+        "location": "116.489254,39.987899",
+        "distance_m": 1800,
+        "wri": 72,
+        "top_factors": [
+          {
+            "name": "越界深度",
+            "points": 30.0
+          },
+          {
+            "name": "行进趋势",
+            "points": 12.0
+          },
+          {
+            "name": "天气",
+            "points": 10.0
+          }
+        ],
+        "hard_rule": true,
+        "escalate": true
+      },
+      {
+        "minute": 23,
+        "time": "2026-12-06 17:56",
+        "location": "116.489446,39.987016",
+        "distance_m": 1860,
+        "wri": 74,
+        "top_factors": [
+          {
+            "name": "越界深度",
+            "points": 30.0
+          },
+          {
+            "name": "行进趋势",
+            "points": 12.0
+          },
+          {
+            "name": "天气",
+            "points": 10.0
+          }
+        ],
+        "hard_rule": true,
+        "escalate": true
+      },
+      {
+        "minute": 24,
+        "time": "2026-12-06 17:57",
+        "location": "116.489450,39.986111",
+        "distance_m": 1912,
+        "wri": 74,
+        "top_factors": [
+          {
+            "name": "越界深度",
+            "points": 30.0
+          },
+          {
+            "name": "行进趋势",
+            "points": 12.0
+          },
+          {
+            "name": "天气",
+            "points": 10.0
+          }
+        ],
+        "hard_rule": true,
+        "escalate": true
+      },
+      {
+        "minute": 25,
+        "time": "2026-12-06 17:58",
+        "location": "116.489470,39.985206",
+        "distance_m": 1968,
+        "wri": 75,
+        "top_factors": [
+          {
+            "name": "越界深度",
+            "points": 30.0
+          },
+          {
+            "name": "行进趋势",
+            "points": 12.0
+          },
+          {
+            "name": "天气",
+            "points": 10.0
+          }
+        ],
+        "hard_rule": true,
+        "escalate": true
+      }
+    ]
+  },
+  "counterfactuals": [
+    {
+      "name": "晴天中午反事实（派生/合成）",
+      "upgraded": true,
+      "triggered_by": "硬规则",
+      "trigger_minute": 20,
+      "trigger_time": "2026-12-06 12:20",
+      "wri_peak": 57,
+      "wri_peak_minute": 25,
+      "first_wri_ge_60_minute": null,
+      "first_wri_ge_60_time": null,
+      "first_hard_rule_minute": 20,
+      "first_hard_rule_time": "2026-12-06 12:20",
+      "minutes_difference_wri_minus_hard": null,
+      "minute_rows": [
+        {
+          "minute": 0,
+          "time": "2026-12-06 12:00",
+          "location": "116.470400,39.995200",
+          "distance_m": 0,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 1,
+          "time": "2026-12-06 12:01",
+          "location": "116.470623,39.994897",
+          "distance_m": 39,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 2,
+          "time": "2026-12-06 12:02",
+          "location": "116.471528,39.995426",
+          "distance_m": 99,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 3,
+          "time": "2026-12-06 12:03",
+          "location": "116.472401,39.995984",
+          "distance_m": 191,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 4,
+          "time": "2026-12-06 12:04",
+          "location": "116.473395,39.996061",
+          "distance_m": 273,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 5,
+          "time": "2026-12-06 12:05",
+          "location": "116.474247,39.996528",
+          "distance_m": 359,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 6,
+          "time": "2026-12-06 12:06",
+          "location": "116.475150,39.997099",
+          "distance_m": 456,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 7,
+          "time": "2026-12-06 12:07",
+          "location": "116.476252,39.996941",
+          "distance_m": 535,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 8,
+          "time": "2026-12-06 12:08",
+          "location": "116.477142,39.996352",
+          "distance_m": 588,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 9,
+          "time": "2026-12-06 12:09",
+          "location": "116.478028,39.995759",
+          "distance_m": 653,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 10,
+          "time": "2026-12-06 12:10",
+          "location": "116.478925,39.995177",
+          "distance_m": 726,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 11,
+          "time": "2026-12-06 12:11",
+          "location": "116.479818,39.994590",
+          "distance_m": 805,
+          "wri": 20,
+          "top_factors": [
+            {
+              "name": "行进趋势",
+              "points": 12.0
+            },
+            {
+              "name": "记忆锚点去向",
+              "points": 8.0
+            },
+            {
+              "name": "越界深度",
+              "points": 0.2
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 12,
+          "time": "2026-12-06 12:12",
+          "location": "116.480704,39.993997",
+          "distance_m": 888,
+          "wri": 24,
+          "top_factors": [
+            {
+              "name": "行进趋势",
+              "points": 12.0
+            },
+            {
+              "name": "记忆锚点去向",
+              "points": 8.0
+            },
+            {
+              "name": "越界深度",
+              "points": 3.3
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 13,
+          "time": "2026-12-06 12:13",
+          "location": "116.481595,39.993410",
+          "distance_m": 974,
+          "wri": 28,
+          "top_factors": [
+            {
+              "name": "行进趋势",
+              "points": 12.0
+            },
+            {
+              "name": "记忆锚点去向",
+              "points": 8.0
+            },
+            {
+              "name": "越界深度",
+              "points": 6.5
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 14,
+          "time": "2026-12-06 12:14",
+          "location": "116.482487,39.992822",
+          "distance_m": 1063,
+          "wri": 31,
+          "top_factors": [
+            {
+              "name": "行进趋势",
+              "points": 12.0
+            },
+            {
+              "name": "越界深度",
+              "points": 9.9
+            },
+            {
+              "name": "记忆锚点去向",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 15,
+          "time": "2026-12-06 12:15",
+          "location": "116.483394,39.992250",
+          "distance_m": 1155,
+          "wri": 35,
+          "top_factors": [
+            {
+              "name": "越界深度",
+              "points": 13.3
+            },
+            {
+              "name": "行进趋势",
+              "points": 12.0
+            },
+            {
+              "name": "记忆锚点去向",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 16,
+          "time": "2026-12-06 12:16",
+          "location": "116.484273,39.991650",
+          "distance_m": 1246,
+          "wri": 39,
+          "top_factors": [
+            {
+              "name": "越界深度",
+              "points": 16.7
+            },
+            {
+              "name": "行进趋势",
+              "points": 12.0
+            },
+            {
+              "name": "记忆锚点去向",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 17,
+          "time": "2026-12-06 12:17",
+          "location": "116.485161,39.991060",
+          "distance_m": 1339,
+          "wri": 43,
+          "top_factors": [
+            {
+              "name": "越界深度",
+              "points": 20.2
+            },
+            {
+              "name": "行进趋势",
+              "points": 12.0
+            },
+            {
+              "name": "记忆锚点去向",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 18,
+          "time": "2026-12-06 12:18",
+          "location": "116.486053,39.990473",
+          "distance_m": 1433,
+          "wri": 47,
+          "top_factors": [
+            {
+              "name": "越界深度",
+              "points": 23.7
+            },
+            {
+              "name": "行进趋势",
+              "points": 12.0
+            },
+            {
+              "name": "记忆锚点去向",
+              "points": 7.5
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 19,
+          "time": "2026-12-06 12:19",
+          "location": "116.486942,39.989883",
+          "distance_m": 1528,
+          "wri": 50,
+          "top_factors": [
+            {
+              "name": "越界深度",
+              "points": 27.3
+            },
+            {
+              "name": "行进趋势",
+              "points": 12.0
+            },
+            {
+              "name": "记忆锚点去向",
+              "points": 6.7
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 20,
+          "time": "2026-12-06 12:20",
+          "location": "116.487793,39.989266",
+          "distance_m": 1622,
+          "wri": 53,
+          "top_factors": [
+            {
+              "name": "越界深度",
+              "points": 30.0
+            },
+            {
+              "name": "行进趋势",
+              "points": 12.0
+            },
+            {
+              "name": "记忆锚点去向",
+              "points": 6.1
+            }
+          ],
+          "hard_rule": true,
+          "escalate": true
+        },
+        {
+          "minute": 21,
+          "time": "2026-12-06 12:21",
+          "location": "116.488558,39.988586",
+          "distance_m": 1713,
+          "wri": 54,
+          "top_factors": [
+            {
+              "name": "越界深度",
+              "points": 30.0
+            },
+            {
+              "name": "行进趋势",
+              "points": 12.0
+            },
+            {
+              "name": "记忆锚点去向",
+              "points": 7.1
+            }
+          ],
+          "hard_rule": true,
+          "escalate": true
+        },
+        {
+          "minute": 22,
+          "time": "2026-12-06 12:22",
+          "location": "116.489254,39.987899",
+          "distance_m": 1800,
+          "wri": 54,
+          "top_factors": [
+            {
+              "name": "越界深度",
+              "points": 30.0
+            },
+            {
+              "name": "行进趋势",
+              "points": 12.0
+            },
+            {
+              "name": "记忆锚点去向",
+              "points": 7.0
+            }
+          ],
+          "hard_rule": true,
+          "escalate": true
+        },
+        {
+          "minute": 23,
+          "time": "2026-12-06 12:23",
+          "location": "116.489446,39.987016",
+          "distance_m": 1860,
+          "wri": 56,
+          "top_factors": [
+            {
+              "name": "越界深度",
+              "points": 30.0
+            },
+            {
+              "name": "行进趋势",
+              "points": 12.0
+            },
+            {
+              "name": "记忆锚点去向",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": true,
+          "escalate": true
+        },
+        {
+          "minute": 24,
+          "time": "2026-12-06 12:24",
+          "location": "116.489450,39.986111",
+          "distance_m": 1912,
+          "wri": 56,
+          "top_factors": [
+            {
+              "name": "越界深度",
+              "points": 30.0
+            },
+            {
+              "name": "行进趋势",
+              "points": 12.0
+            },
+            {
+              "name": "记忆锚点去向",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": true,
+          "escalate": true
+        },
+        {
+          "minute": 25,
+          "time": "2026-12-06 12:25",
+          "location": "116.489470,39.985206",
+          "distance_m": 1968,
+          "wri": 57,
+          "top_factors": [
+            {
+              "name": "越界深度",
+              "points": 30.0
+            },
+            {
+              "name": "行进趋势",
+              "points": 12.0
+            },
+            {
+              "name": "记忆锚点去向",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": true,
+          "escalate": true
+        }
+      ],
+      "origin": "derived/synthetic"
+    },
+    {
+      "name": "离家近反事实：1.15倍半径停留20分钟后返回（派生/合成）",
+      "upgraded": false,
+      "triggered_by": null,
+      "trigger_minute": null,
+      "trigger_time": null,
+      "wri_peak": 43,
+      "wri_peak_minute": 10,
+      "first_wri_ge_60_minute": null,
+      "first_wri_ge_60_time": null,
+      "first_hard_rule_minute": null,
+      "first_hard_rule_time": null,
+      "minutes_difference_wri_minus_hard": null,
+      "minute_rows": [
+        {
+          "minute": 0,
+          "time": "2026-12-06 17:33",
+          "location": "116.470400,39.995200",
+          "distance_m": 0,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 1,
+          "time": "2026-12-06 17:34",
+          "location": "116.471354,39.994674",
+          "distance_m": 100,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 2,
+          "time": "2026-12-06 17:35",
+          "location": "116.472309,39.994149",
+          "distance_m": 200,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 3,
+          "time": "2026-12-06 17:36",
+          "location": "116.473263,39.993623",
+          "distance_m": 300,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 4,
+          "time": "2026-12-06 17:37",
+          "location": "116.474217,39.993097",
+          "distance_m": 401,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 5,
+          "time": "2026-12-06 17:38",
+          "location": "116.475172,39.992572",
+          "distance_m": 501,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 6,
+          "time": "2026-12-06 17:39",
+          "location": "116.476126,39.992046",
+          "distance_m": 601,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 7,
+          "time": "2026-12-06 17:40",
+          "location": "116.477080,39.991521",
+          "distance_m": 701,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 8,
+          "time": "2026-12-06 17:41",
+          "location": "116.478035,39.990995",
+          "distance_m": 801,
+          "wri": 38,
+          "top_factors": [
+            {
+              "name": "行进趋势",
+              "points": 12.0
+            },
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "时段",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 9,
+          "time": "2026-12-06 17:42",
+          "location": "116.478989,39.990469",
+          "distance_m": 901,
+          "wri": 42,
+          "top_factors": [
+            {
+              "name": "行进趋势",
+              "points": 12.0
+            },
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "时段",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 10,
+          "time": "2026-12-06 17:43",
+          "location": "116.478989,39.990469",
+          "distance_m": 901,
+          "wri": 43,
+          "top_factors": [
+            {
+              "name": "行进趋势",
+              "points": 12.0
+            },
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "时段",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 11,
+          "time": "2026-12-06 17:44",
+          "location": "116.478989,39.990469",
+          "distance_m": 901,
+          "wri": 43,
+          "top_factors": [
+            {
+              "name": "行进趋势",
+              "points": 12.0
+            },
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "时段",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 12,
+          "time": "2026-12-06 17:45",
+          "location": "116.478989,39.990469",
+          "distance_m": 901,
+          "wri": 31,
+          "top_factors": [
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "时段",
+              "points": 8.0
+            },
+            {
+              "name": "行进趋势",
+              "points": 7.5
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 13,
+          "time": "2026-12-06 17:46",
+          "location": "116.478989,39.990469",
+          "distance_m": 901,
+          "wri": 28,
+          "top_factors": [
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "时段",
+              "points": 8.0
+            },
+            {
+              "name": "越界深度",
+              "points": 3.8
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 14,
+          "time": "2026-12-06 17:47",
+          "location": "116.478989,39.990469",
+          "distance_m": 901,
+          "wri": 32,
+          "top_factors": [
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "时段",
+              "points": 8.0
+            },
+            {
+              "name": "原地滞留",
+              "points": 6.7
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 15,
+          "time": "2026-12-06 17:48",
+          "location": "116.478989,39.990469",
+          "distance_m": 901,
+          "wri": 35,
+          "top_factors": [
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "原地滞留",
+              "points": 10.0
+            },
+            {
+              "name": "时段",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 16,
+          "time": "2026-12-06 17:49",
+          "location": "116.478989,39.990469",
+          "distance_m": 901,
+          "wri": 36,
+          "top_factors": [
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "原地滞留",
+              "points": 10.0
+            },
+            {
+              "name": "时段",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 17,
+          "time": "2026-12-06 17:50",
+          "location": "116.478989,39.990469",
+          "distance_m": 901,
+          "wri": 36,
+          "top_factors": [
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "原地滞留",
+              "points": 10.0
+            },
+            {
+              "name": "时段",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 18,
+          "time": "2026-12-06 17:51",
+          "location": "116.478989,39.990469",
+          "distance_m": 901,
+          "wri": 37,
+          "top_factors": [
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "原地滞留",
+              "points": 10.0
+            },
+            {
+              "name": "时段",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 19,
+          "time": "2026-12-06 17:52",
+          "location": "116.478989,39.990469",
+          "distance_m": 901,
+          "wri": 37,
+          "top_factors": [
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "原地滞留",
+              "points": 10.0
+            },
+            {
+              "name": "时段",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 20,
+          "time": "2026-12-06 17:53",
+          "location": "116.478989,39.990469",
+          "distance_m": 901,
+          "wri": 38,
+          "top_factors": [
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "原地滞留",
+              "points": 10.0
+            },
+            {
+              "name": "时段",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 21,
+          "time": "2026-12-06 17:54",
+          "location": "116.478989,39.990469",
+          "distance_m": 901,
+          "wri": 38,
+          "top_factors": [
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "原地滞留",
+              "points": 10.0
+            },
+            {
+              "name": "时段",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 22,
+          "time": "2026-12-06 17:55",
+          "location": "116.478989,39.990469",
+          "distance_m": 901,
+          "wri": 39,
+          "top_factors": [
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "原地滞留",
+              "points": 10.0
+            },
+            {
+              "name": "时段",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 23,
+          "time": "2026-12-06 17:56",
+          "location": "116.478989,39.990469",
+          "distance_m": 901,
+          "wri": 39,
+          "top_factors": [
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "原地滞留",
+              "points": 10.0
+            },
+            {
+              "name": "时段",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 24,
+          "time": "2026-12-06 17:57",
+          "location": "116.478989,39.990469",
+          "distance_m": 901,
+          "wri": 40,
+          "top_factors": [
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "原地滞留",
+              "points": 10.0
+            },
+            {
+              "name": "围栏外时长",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 25,
+          "time": "2026-12-06 17:58",
+          "location": "116.478989,39.990469",
+          "distance_m": 901,
+          "wri": 40,
+          "top_factors": [
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "原地滞留",
+              "points": 10.0
+            },
+            {
+              "name": "围栏外时长",
+              "points": 8.5
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 26,
+          "time": "2026-12-06 17:59",
+          "location": "116.478989,39.990469",
+          "distance_m": 901,
+          "wri": 41,
+          "top_factors": [
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "原地滞留",
+              "points": 10.0
+            },
+            {
+              "name": "围栏外时长",
+              "points": 9.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 27,
+          "time": "2026-12-06 18:00",
+          "location": "116.478989,39.990469",
+          "distance_m": 901,
+          "wri": 41,
+          "top_factors": [
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "原地滞留",
+              "points": 10.0
+            },
+            {
+              "name": "围栏外时长",
+              "points": 9.5
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 28,
+          "time": "2026-12-06 18:01",
+          "location": "116.478989,39.990469",
+          "distance_m": 901,
+          "wri": 42,
+          "top_factors": [
+            {
+              "name": "围栏外时长",
+              "points": 10.0
+            },
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "原地滞留",
+              "points": 10.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 29,
+          "time": "2026-12-06 18:02",
+          "location": "116.478989,39.990469",
+          "distance_m": 901,
+          "wri": 42,
+          "top_factors": [
+            {
+              "name": "围栏外时长",
+              "points": 10.5
+            },
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "原地滞留",
+              "points": 10.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 30,
+          "time": "2026-12-06 18:03",
+          "location": "116.478035,39.990995",
+          "distance_m": 801,
+          "wri": 32,
+          "top_factors": [
+            {
+              "name": "围栏外时长",
+              "points": 11.0
+            },
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "时段",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 31,
+          "time": "2026-12-06 18:04",
+          "location": "116.477080,39.991521",
+          "distance_m": 701,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 32,
+          "time": "2026-12-06 18:05",
+          "location": "116.476126,39.992046",
+          "distance_m": 601,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 33,
+          "time": "2026-12-06 18:06",
+          "location": "116.475172,39.992572",
+          "distance_m": 501,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 34,
+          "time": "2026-12-06 18:07",
+          "location": "116.474217,39.993097",
+          "distance_m": 401,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 35,
+          "time": "2026-12-06 18:08",
+          "location": "116.473263,39.993623",
+          "distance_m": 300,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 36,
+          "time": "2026-12-06 18:09",
+          "location": "116.472309,39.994149",
+          "distance_m": 200,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 37,
+          "time": "2026-12-06 18:10",
+          "location": "116.471354,39.994674",
+          "distance_m": 100,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 38,
+          "time": "2026-12-06 18:11",
+          "location": "116.470400,39.995200",
+          "distance_m": 0,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        }
+      ],
+      "origin": "derived/synthetic"
+    },
+    {
+      "name": "越过安全区约300米后掉头反事实（派生/合成）",
+      "upgraded": false,
+      "triggered_by": null,
+      "trigger_minute": null,
+      "trigger_time": null,
+      "wri_peak": 51,
+      "wri_peak_minute": 11,
+      "first_wri_ge_60_minute": null,
+      "first_wri_ge_60_time": null,
+      "first_hard_rule_minute": null,
+      "first_hard_rule_time": null,
+      "minutes_difference_wri_minus_hard": null,
+      "minute_rows": [
+        {
+          "minute": 0,
+          "time": "2026-12-06 17:33",
+          "location": "116.470400,39.995200",
+          "distance_m": 0,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 1,
+          "time": "2026-12-06 17:34",
+          "location": "116.471354,39.994674",
+          "distance_m": 100,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 2,
+          "time": "2026-12-06 17:35",
+          "location": "116.472309,39.994149",
+          "distance_m": 200,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 3,
+          "time": "2026-12-06 17:36",
+          "location": "116.473263,39.993623",
+          "distance_m": 300,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 4,
+          "time": "2026-12-06 17:37",
+          "location": "116.474217,39.993097",
+          "distance_m": 401,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 5,
+          "time": "2026-12-06 17:38",
+          "location": "116.475172,39.992572",
+          "distance_m": 501,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 6,
+          "time": "2026-12-06 17:39",
+          "location": "116.476126,39.992046",
+          "distance_m": 601,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 7,
+          "time": "2026-12-06 17:40",
+          "location": "116.477080,39.991521",
+          "distance_m": 701,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 8,
+          "time": "2026-12-06 17:41",
+          "location": "116.478035,39.990995",
+          "distance_m": 801,
+          "wri": 38,
+          "top_factors": [
+            {
+              "name": "行进趋势",
+              "points": 12.0
+            },
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "时段",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 9,
+          "time": "2026-12-06 17:42",
+          "location": "116.478989,39.990469",
+          "distance_m": 901,
+          "wri": 42,
+          "top_factors": [
+            {
+              "name": "行进趋势",
+              "points": 12.0
+            },
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "时段",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 10,
+          "time": "2026-12-06 17:43",
+          "location": "116.479943,39.989944",
+          "distance_m": 1001,
+          "wri": 46,
+          "top_factors": [
+            {
+              "name": "行进趋势",
+              "points": 12.0
+            },
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "时段",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 11,
+          "time": "2026-12-06 17:44",
+          "location": "116.480898,39.989418",
+          "distance_m": 1101,
+          "wri": 51,
+          "top_factors": [
+            {
+              "name": "行进趋势",
+              "points": 12.0
+            },
+            {
+              "name": "越界深度",
+              "points": 11.3
+            },
+            {
+              "name": "天气",
+              "points": 10.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 12,
+          "time": "2026-12-06 17:45",
+          "location": "116.479943,39.989944",
+          "distance_m": 1001,
+          "wri": 48,
+          "top_factors": [
+            {
+              "name": "行进趋势",
+              "points": 12.0
+            },
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "时段",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 13,
+          "time": "2026-12-06 17:46",
+          "location": "116.478989,39.990469",
+          "distance_m": 901,
+          "wri": 32,
+          "top_factors": [
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "时段",
+              "points": 8.0
+            },
+            {
+              "name": "记忆锚点去向",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 14,
+          "time": "2026-12-06 17:47",
+          "location": "116.478035,39.990995",
+          "distance_m": 801,
+          "wri": 24,
+          "top_factors": [
+            {
+              "name": "天气",
+              "points": 10.0
+            },
+            {
+              "name": "时段",
+              "points": 8.0
+            },
+            {
+              "name": "记忆锚点去向",
+              "points": 8.0
+            }
+          ],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 15,
+          "time": "2026-12-06 17:48",
+          "location": "116.477080,39.991521",
+          "distance_m": 701,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 16,
+          "time": "2026-12-06 17:49",
+          "location": "116.476126,39.992046",
+          "distance_m": 601,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 17,
+          "time": "2026-12-06 17:50",
+          "location": "116.475172,39.992572",
+          "distance_m": 501,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 18,
+          "time": "2026-12-06 17:51",
+          "location": "116.474217,39.993097",
+          "distance_m": 401,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 19,
+          "time": "2026-12-06 17:52",
+          "location": "116.473263,39.993623",
+          "distance_m": 300,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 20,
+          "time": "2026-12-06 17:53",
+          "location": "116.472309,39.994149",
+          "distance_m": 200,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 21,
+          "time": "2026-12-06 17:54",
+          "location": "116.471354,39.994674",
+          "distance_m": 100,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        },
+        {
+          "minute": 22,
+          "time": "2026-12-06 17:55",
+          "location": "116.470400,39.995200",
+          "distance_m": 0,
+          "wri": 0,
+          "top_factors": [],
+          "hard_rule": false,
+          "escalate": false
+        }
+      ],
+      "origin": "derived/synthetic"
+    }
+  ]
+}

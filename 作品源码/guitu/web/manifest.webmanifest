@@ -1,0 +1,49 @@
+{
+  "name": "归途雷达 · 陪老人安全回家",
+  "short_name": "归途雷达",
+  "description": "不让每一次遗忘变成一场走失：面向认知障碍老人与子女的被动式安全守护与回家引导",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8f9fa",
+  "theme_color": "#1a66ff",
+  "icons": [
+    {
+      "src": "/web/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/web/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/web/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "老人端守护",
+      "url": "/elder",
+      "description": "老人手机上的极简守护页"
+    },
+    {
+      "name": "子女端守护台",
+      "url": "/guard",
+      "description": "查看老人状态、接收越界提醒"
+    },
+    {
+      "name": "智能手表表盘（概念）",
+      "url": "/watch",
+      "description": "概念演示 · 圆形表盘模拟器"
+    }
+  ]
+}

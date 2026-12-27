@@ -1,0 +1,343 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>归途雷达 · 认知障碍老人走失预防与寻回</title>
+  <meta name="theme-color" content="#070c14">
+  <meta name="description" content="归途雷达帮助家属判断老人走失风险。定位中断后，结合高德步行路线和熟悉地点，估算先搜哪一片。">
+  <link rel="manifest" href="/web/manifest.webmanifest">
+  <link rel="icon" href="/web/icons/icon-192.png">
+  <link rel="stylesheet" href="/web/tokens.css">
+  <link rel="stylesheet" href="/web/landing.css?v=20261226h">
+</head>
+<body class="landing">
+  <div class="stage" id="stage">
+    <!-- 3D 沙盘（桌面端铺满首屏；手机端是首屏中间的一块画面） -->
+    <div class="viewport" id="viewport">
+      <canvas id="scene-canvas" aria-label="3D 演示：黄昏独自出门的老人从走远到平安回家的全过程"></canvas>
+      <div class="dusk" id="dusk" aria-hidden="true"></div>
+      
+      <div class="tags" id="tags" aria-hidden="true"></div>
+      <iframe id="story-watch" data-src="/watch?story=1" title="老人手表提醒" tabindex="-1" hidden></iframe>
+      <div class="scene-clock" id="scene-clock" hidden>
+        <span class="sc-time" id="clock-time">17:38</span>
+        <span class="sc-note" id="clock-note"></span>
+      </div>
+      <div class="hud-telemetry" id="hud-telemetry" data-s="safe" hidden aria-hidden="true">
+        <div class="ht-item">
+          <small>高德猎鹰围栏判定</small>
+          <b id="ht-fence">安全区内 · 本地静默</b>
+        </div>
+        <div class="ht-sep"></div>
+        <div class="ht-item">
+          <small>方位</small>
+          <b id="ht-bearing">家附近 · 安全</b>
+        </div>
+        <div class="ht-sep"></div>
+        <div class="ht-item">
+          <small>距离</small>
+          <b id="ht-remain">800 米</b>
+        </div>
+      </div>
+      <section class="story-end" id="story-end" aria-live="polite" aria-label="演示结束" hidden>
+        <span class="end-kicker">故事结束</span>
+        <h2>已安全到家</h2>
+        <p>刚才的每一步，都可以在守护指挥台里亲手操作。</p>
+        <div class="end-actions">
+          <a class="btn primary lg" id="end-guard" href="/guard">进入守护指挥台 →</a>
+          <button class="btn ghost" id="end-replay" type="button"><span aria-hidden="true">↺</span> 再看一遍</button>
+        </div>
+        <a class="end-more" href="/lab">想换个城市试试？打开推演台</a>
+      </section>
+    </div>
+    <div class="subs" id="subs">
+        <div class="child-toast" id="child-toast" data-s="out" hidden>
+          <span class="ct-dot" aria-hidden="true"></span>
+          <span class="ct-badge" id="ct-status">子女端 · 已离开安全区</span>
+          <span class="ct-msg" id="ct-event"></span>
+        </div>
+        <div class="voice" id="voice" hidden>
+          <div class="voice-head">
+            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <b>老人此刻听到</b><small id="voice-mode">亲情语音</small>
+            <button id="voice-listen" class="btn ghost xs" type="button" hidden>播放语音</button>
+          </div>
+          <p id="voice-text"></p>
+        </div>
+        <div class="caption" id="caption">
+          <span class="badge" id="caption-badge">01</span>
+          <p id="caption-text">子女在高德地图上圈出家周边 800 米安全区，再标出老人记得的旧地点。</p>
+        </div>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="归途雷达首页">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/>
+          <circle cx="20" cy="20" r="10.5" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="1.5"/>
+          <path d="M20 20 L20 3 A17 17 0 0 1 35.5 13 Z" fill="currentColor" fill-opacity=".28"/>
+          <circle cx="20" cy="20" r="3.2" fill="currentColor"/>
+          <circle cx="29" cy="10.5" r="2.2" fill="var(--gt-warn)"/>
+        </svg>
+        <b>归途雷达</b>
+      </a>
+      <nav class="top-actions" aria-label="产品入口">
+        <a href="/guard">守护指挥台</a>
+        <a href="/elder">老人端</a>
+        <a href="/lab">推演台</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="hero">
+      <div id="hero-copy">
+        <div class="kicker" id="hero-kicker">认知障碍老人走失预防与寻回</div>
+        <h1><span id="hero-title">不让每一次遗忘</span><br><span id="hero-prefix">变成一场</span><span class="hl" id="hero-highlight">走失</span></h1>
+        <p class="lead" id="hero-lead">老人走远时，先判断是不是走失，再用他听得懂的话引导，并告诉家人下一步怎么做。</p>
+      </div>
+      <div class="hero-cta">
+        <button class="btn primary lg" id="replay" type="button"><span class="play" aria-hidden="true">▶</span>看 <span data-demo-duration>43 秒</span>故事</button>
+        <a class="btn ghost lg" href="/guard">进入守护指挥台</a>
+      </div>
+      <p class="hero-proof"><span data-recorded-at>12/06</span> 固定场景回放 · 非实时老人轨迹 · 角色与派单为仿真</p>
+    </section>
+
+    <aside class="side" id="side">
+      <section class="panel steps" aria-label="演示步骤">
+        <header class="panel-h">
+          <h2>故事章节</h2>
+          <button class="link" id="pause-btn" type="button" aria-pressed="false" aria-keyshortcuts="Space">暂停</button>
+        </header>
+        <ol class="step-list" id="step-list">
+          <li><button class="step" type="button" data-step="0"><span class="num">01</span><span class="body"><b>设好安全区</b><small>围栏与记忆锚点（固定演示设定）</small></span></button></li>
+          <li><button class="step" type="button" data-step="1"><span class="num">02</span><span class="body"><b>黄昏独自外出</b><small>录制场景 · 安全区内静默</small></span></button></li>
+          <li><button class="step" type="button" data-step="2"><span class="num">03</span><span class="body"><b>越界提醒</b><small>越过安全边界 · 家属收到提醒</small></span></button></li>
+          <li><button class="step" type="button" data-step="3"><span class="num">04</span><span class="body"><b>风险打分</b><small>WRI 分层研判 · 启动引导</small></span></button></li>
+          <li><button class="step" type="button" data-step="4"><span class="num">05</span><span class="body"><b>语音引路</b><small>沿回家路线 · 一次一个相对方位指令</small></span></button></li>
+          <li><button class="step" type="button" data-step="5"><span class="num">06</span><span class="body"><b>推测去向</b><small>朝熟悉地点偏移 · 风险升高后升级</small></span></button></li>
+          <li><button class="step" type="button" data-step="6"><span class="num">07</span><span class="body"><b>就近接应</b><small>派单与到达为仿真 · 候选地点需人工确认</small></span></button></li>
+          <li><button class="step" type="button" data-step="7"><span class="num">08</span><span class="body"><b>接回家</b><small>家属确认接回 · 轨迹留档复盘</small></span></button></li>
+        </ol>
+        <div class="progress" id="story-progress" role="progressbar" aria-label="演示进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progress"></i></div>
+        <footer class="panel-f">
+          <span id="story-counter">第 01/08 段 · 0:00 / 0:43</span><span class="key-hint">← → 切段</span>
+        </footer>
+      </section>
+
+      <section class="panel child" id="child" aria-label="子女端画面" aria-live="polite" hidden>
+        <header class="cp-head">
+          <span class="cp-title">家属端</span>
+          <span class="cp-status" id="cp-status" data-s="out">已离开安全区</span>
+        </header>
+        <div class="cp-who">
+          <span class="cp-avatar" aria-hidden="true">王</span>
+          <div><b>王建国</b><small>78 岁 · 阿尔茨海默症（轻中度）</small></div>
+          <time id="cp-time">17:57</time>
+        </div>
+        <div class="cp-metrics">
+          <div class="cp-dist"><small>距家</small><b id="cp-dist">—</b><small>米</small></div>
+          <div class="cp-gauge">
+            <svg viewBox="0 0 120 70" id="cp-gauge" aria-hidden="true"></svg>
+            <div class="cp-score"><b id="cp-score">0</b><small id="cp-level">WRI</small></div>
+          </div>
+        </div>
+        <ul class="cp-chips" id="cp-chips"></ul>
+        <p class="cp-event" id="cp-event"></p>
+        <div class="cp-actions" id="cp-actions" hidden>
+          <button class="btn primary xs" id="cp-taxi" type="button" aria-label="播放家属接回流程演示" title="仅推进固定剧本回放，不会发起真实叫车或派单">播放接回流程（演示）</button>
+          <span class="cp-card" id="cp-card" role="status" aria-live="polite">协查卡已生成</span>
+        </div>
+      </section>
+    </aside>
+
+
+  </div>
+
+  <main>
+    <section class="section questions" aria-label="家属最关心的三个问题">
+      <a href="#risk">
+        <h2>什么时候算走失？</h2>
+        <p>出门买菜，也可能走出安全区。</p>
+        <strong>先提醒，再看是否一直走远。</strong>
+      </a>
+      <a href="#search">
+        <h2>先往哪找？</h2>
+        <p>定位停了，人可能还在走。</p>
+        <strong>按可能性排出先找的街区。</strong>
+      </a>
+      <a href="#principles">
+        <h2>怎么让老人听懂？</h2>
+        <p>离家多远、往哪个方向，很难记。</p>
+        <strong>用身边的地标，一次说一步。</strong>
+      </a>
+    </section>
+
+    <section class="section" id="risk">
+      <h2>同样走出安全区，何时要去找？</h2>
+      <p class="intro">试着把晴天中午换成大雪黄昏，看走失风险指数（WRI）怎样变化。分数反映提醒的紧迫程度，不代表走失概率。</p>
+      <div id="risk-experiment" class="split panel">
+        <div class="controls">
+          <div class="pair">
+            <label>时段<select id="risk-hour"><option value="12">中午</option><option value="18" selected>黄昏</option><option value="22">夜间</option></select></label>
+            <label>天气<select id="risk-weather"><option value="clear">晴天</option><option value="snow" selected>大雪 · 0℃</option><option value="rain">下雨</option></select></label>
+          </div>
+          <label for="risk-distance">距家 <output id="distance-label" for="risk-distance">1100 米</output></label>
+          <input type="range" id="risk-distance" min="0" max="2000" step="10" value="1100">
+          <label class="check"><input type="checkbox" id="risk-anchor" checked>正朝熟悉的老菜市场走</label>
+          <p class="note">安全区半径 800 米。假设越界后已走 10 分钟，每分钟远离家 20 米，电量充足。勾选时，距记忆锚点 300 米、方向吻合 90%。</p>
+        </div>
+        <div id="risk-result">
+          <p class="score" role="status"><b id="score">—</b> / 100 <strong id="level">计算中</strong></p>
+          <div class="meter" aria-hidden="true"><i id="score-fill"></i></div>
+          <div class="scale"><span>35 警惕</span><span>60 高危</span></div>
+          <div id="factors"></div>
+        </div>
+      </div>
+      <div class="panel fallback" id="risk-static" hidden>
+        <p role="status">暂时无法重算。以下为固定算例，距家 1100 米，朝老菜市场走。</p>
+        <table><caption>走失风险指数（分）</caption>
+          <thead><tr><th>时段</th><th>晴天</th><th>大雪 · 0℃</th></tr></thead>
+          <tbody><tr><th>中午</th><td>30</td><td>40</td></tr><tr><th>黄昏</th><td>38</td><td>48</td></tr></tbody>
+        </table>
+        <button type="button" class="btn ghost" id="risk-retry">重新计算</button>
+      </div>
+      <p class="note">35 分启动语音引导。达到 60 分，或距家达到安全半径的两倍，升级为疑似走失，请家属核实。权重和阈值为设计假设。</p>
+    </section>
+
+    <section class="section" id="search">
+      <h2>定位中断后，先搜哪一片？</h2>
+      <p class="intro">从最后出现的位置出发，结合失联时间、朝向、常去地点和高德步行路线，估算各区的可能性。搜过没找到，就重新排序。</p>
+      <div class="cities" id="cities" role="group" aria-label="切换录制城市"></div>
+      <p id="search-state" role="status">正在读取录制案例…</p>
+      <button class="btn ghost" type="button" id="search-retry" hidden>重试</button>
+      <div id="search-demo" class="split panel" hidden>
+        <figure>
+          <canvas id="heat" width="800" height="800" aria-label="优先搜寻区域，上方为北，数字为建议搜寻顺序"></canvas>
+          <figcaption>
+            <span class="map-key"><i class="origin"></i>最后位置</span>
+            <span class="map-key"><i class="anchor"></i>熟悉地点</span>
+            <span class="map-key"><i class="route"></i>步行路线</span>
+          </figcaption>
+        </figure>
+        <div class="search-info">
+          <h3 id="scene-title"></h3>
+          <p class="note" id="scene-source"></p>
+          <label for="elapsed">失联时间 <output for="elapsed" id="elapsed-label"></output></label>
+          <input type="range" id="elapsed" min="0" max="0" value="0">
+          <div role="status" id="search-summary">
+            <h3 id="first-zone"></h3>
+            <p id="search-reason"></p>
+            <ol id="rankings"></ol>
+          </div>
+          <div class="search-actions">
+            <button type="button" class="btn ghost" id="redistribute">首区搜过了，没找到</button>
+            <button type="button" class="link" id="undo-search" hidden>撤销</button>
+          </div>
+          <p class="note" id="redistribute-info" role="status"></p>
+          <p class="note">假设人在该区时有 70% 的机会被发现。搜空后仍可能遗漏。</p>
+        </div>
+      </div>
+      <div class="action-row">
+        <p class="note">上北。数字是建议的搜寻顺序，颜色越深越优先。这是模型排序，不是定位结果，也未覆盖全部区域。</p>
+        <a class="btn ghost" href="/lab">换个地点，打开推演台 →</a>
+      </div>
+    </section>
+
+    <section class="section" id="principles">
+      <h2>说老人听得懂的话</h2>
+      <div class="rules">
+        <article><h3>按老人面朝的方向说</h3><p>向东南方向走 300 米</p><strong>慢慢转过身来，您身后有家便利店。</strong></article>
+        <article><h3>一次只说一步</h3><p>直走，第二个路口左转，再过天桥</p><strong>到路口先停下，我再告诉您下一步。</strong></article>
+        <article><h3>疑似走失时先等候</h3><p>继续沿路线走</p><strong>您先别走了，在店里暖和暖和，等家人来接。</strong></article>
+        <article><h3>数字留给家属看</h3><p>距家 1226 米，风险指数 62</p><strong>别着急，家人来接您。</strong></article>
+      </div>
+      <a class="more" href="/elder">体验老人端 →</a>
+    </section>
+
+    <section class="section" id="analysis">
+      <h2>合成仿真里，还会漏掉多少？</h2>
+      <p class="intro">走失型和正常外出各 400 趟，围栏半径 800 米，观察 90 分钟。这里的“升级”指触发疑似走失，越界提醒单独计算。</p>
+      <div class="misses">
+        <p><b id="miss-rate">37.5%</b>走失型漏报 <span>150 / 400</span></p>
+        <p><b id="false-rate">7.0%</b>正常外出误升级 <span>28 / 400</span></p>
+      </div>
+      <div class="charts">
+        <figure><h3>走失型升级率</h3><div id="upgrade-chart"></div><figcaption>硬规则只看距家是否达到两倍半径。WRI 同时保留这条规则。</figcaption></figure>
+        <figure><h3>调低升级阈值，会少漏报，也会多误报</h3><div id="threshold-chart"></div><figcaption>警惕阈值固定为 35 分。当前升级阈值为 60 分。</figcaption></figure>
+        <figure><h3>比只看距离早多久？</h3><div id="lead-chart"></div><figcaption>只比较两种方法都升级的 175 趟。横线为提前量中位数的 95% 置信区间，单位为分钟。</figcaption></figure>
+      </div>
+      <p class="note">走失型的 150 趟未升级中，122 趟已发越界提醒。种子 2026，样本由生成器标注。合成仿真无法说明真实人群效果，仍需独立标注验证。</p>
+      <div id="search-evidence" hidden>
+        <h2>按概率找，什么时候占优？</h2>
+        <p id="search-sample"></p>
+        <div class="charts search-comparison">
+          <figure>
+            <h3>朝一个方向走</h3>
+            <p>合成方向组</p>
+            <p class="metric">找到一半目标所需面积</p>
+            <div id="area-chart"></div>
+            <figcaption>按概率找，搜的面积更小</figcaption>
+          </figure>
+          <figure>
+            <h3>在原地附近徘徊</h3>
+            <p>随机游走组</p>
+            <p class="metric" id="hit-metric"></p>
+            <div id="hit-chart"></div>
+            <figcaption>由近到远，命中率更高</figcaption>
+          </figure>
+        </div>
+        <p id="search-limit"></p>
+        <p class="note">合成方向组的增益主要来自最后一次上报的朝向，熟悉地点和周边地点在这组仿真里没有可测增益。实际搜寻效果仍需验证。</p>
+      </div>
+    </section>
+
+    <section class="section" id="amap">
+      <h2>高德数据怎样影响判断？</h2>
+      <dl class="uses">
+        <div><dt>感知</dt><dd>猎鹰轨迹与围栏</dd><dd>接近边界时复核越界</dd></div>
+        <div><dt>研判</dt><dd>MCP 天气</dd><dd>雨雪和低温计入风险分</dd></div>
+        <div><dt>引导</dt><dd>步行规划与周边搜索</dd><dd>选下一步能看到的地标</dd></div>
+        <div><dt>搜寻</dt><dd>逆地理、周边与路线</dd><dd>把常去地点沿途列为候选</dd></div>
+        <div><dt>接回</dt><dd>MCP 驾车与打车链接</dd><dd>估算返程，由家属确认</dd></div>
+      </dl>
+      <p id="capabilityEvidence" role="status">正在读取本实例今日调用记录…</p>
+      <details>
+        <summary>查看完整接口清单和成功次数</summary>
+        <p class="note">接入数量与实测成功分开统计。成功次数不含录制、缓存和本地计算。浏览器地图单独检查。</p>
+        <p>高德 MCP 接入 <b data-cap="mcpWired">7</b> 项（主路径 <b data-cap="mcpPrimary">4</b>，兜底 <b data-cap="mcpFallback">3</b>），目录共 <b data-cap="mcpListed">15</b> 项。Web 服务 <b data-cap="web">8</b> 项，猎鹰 <b data-cap="falcon">4</b> 类 <b data-cap="falconApis">11</b> 个子接口，JS API <b data-cap="jsapi">1</b> 项。</p>
+        <div id="cap-list">
+          <h3>高德 MCP</h3><ul class="cap-items" data-cap-status="mcp"></ul>
+          <h3>Web 服务</h3><ul class="cap-items" data-cap-status="web"></ul>
+          <h3>猎鹰子接口</h3><ul class="cap-items" data-cap-status="falcon"></ul>
+          <h3>浏览器地图</h3><ul class="cap-items" data-cap-status="jsapi"></ul>
+        </div>
+      </details>
+    </section>
+
+    <section class="section" id="rollout">
+      <h2>走进社区前，还要验证什么？</h2>
+      <p class="intro">目前是原型，尚未商业试运营。人物和派单为仿真，候选驿站来自高德地图的真实 POI，合作关系未验证。真实走失请及时报警。</p>
+      <details><summary>谁来买单？</summary><p>设想由街道或民政部门按辖区重点户采购居家养老服务，家庭也可用现有手机自用。社区试点拟由家属先响应，再由值班人员接转。</p></details>
+      <details><summary>怎样分三步试点？</summary><ol>
+        <li>先陪同测试，观察老人能否听懂引导，核对手机锁屏后的定位和耗电。</li>
+        <li>再选一个社区约 20 户，记录漏报、误升级、连续上报和家属确认时间。</li>
+        <li>评估定位手表、机构采购与合规要求。<a class="more" href="/watch">查看手表概念演示 →</a></li>
+      </ol></details>
+      <details id="privacy"><summary>定位会发给谁？有什么局限？</summary>
+        <p>守护状态存放在部署服务器。复核围栏、规划路线和查询周边时，会按需向高德发送坐标。试点前须取得单独同意，明确用途、接收方、保存期限和退出方式。</p>
+        <p>手机锁屏可能中断定位。带水印的协查卡只应发给可信联系人。链接过期或撤回后，已保存的副本仍无法收回。</p>
+        <a class="more" href="/card">查看协查卡 →</a>
+      </details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <b>归途雷达</b>
+    <nav class="top-actions" aria-label="更多入口"><a href="/guard">守护指挥台</a><a href="/elder">老人端</a><a href="/lab">推演台</a></nav>
+  </footer>
+
+  <script src="/web/vendor/three.min.js"></script>
+  <script src="/web/landing-route.js"></script>
+  <script src="/web/landing.js?v=20261226h"></script>
+</body>
+</html>

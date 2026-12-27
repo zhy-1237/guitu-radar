@@ -1,0 +1,8 @@
+{
+  "amap_web_key": "在这里填你的Web服务Key",
+  "amap_js_key": "在这里填你的Web端(JS API)Key（可选，不填则没有地图）",
+  "amap_js_security_code": "在这里填JS API安全密钥（可选）",
+  "origin": "116.470400,39.995200",
+  "destination": "116.481000,39.989000",
+  "_说明": "amap_web_key = Web服务Key（路径规划/POI，必须）；amap_js_key = Web端(JS API)Key（地图显示，可选）；amap_js_security_code = JS API 安全密钥（可选）"
+}

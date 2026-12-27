@@ -1,0 +1,11 @@
+config.json
+__pycache__/
+*.pyc
+*.log
+*.pem
+*.key
+*.crt
+**/data/sessions/
+**/data/quota.json
+**/data/capability_ledger.json
+**/data/guard_*.json

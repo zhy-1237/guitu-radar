@@ -1,0 +1,676 @@
+/* 归途雷达 · 智能手表表盘模拟器（概念演示） */
+:root {
+  --bg: #060a12;
+  --bg2: #0a1120;
+  --panel: rgba(12, 20, 35, 0.9);
+  --line: rgba(130, 170, 230, 0.16);
+  --line-2: rgba(130, 170, 230, 0.28);
+  --text: #eef4ff;
+  --muted: #93a6c4;
+  --dim: #667896;
+  --safe: #2ee6a6;
+  --out: #ffb547;
+  --danger: #ff4d5e;
+  --info: #3d8bff;
+  --cyan: #38d6ff;
+  --font: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  --num: "Bahnschrift", "DIN Alternate", "Segoe UI", system-ui, sans-serif;
+  --mono: "Cascadia Mono", "JetBrains Mono", Consolas, ui-monospace, monospace;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body.watch-page {
+  font: 15px/1.5 var(--font);
+  color: var(--text);
+  background:
+    radial-gradient(900px 560px at 50% 18%, rgba(61, 139, 255, 0.14), transparent 62%),
+    radial-gradient(760px 480px at 50% 88%, rgba(46, 230, 166, 0.08), transparent 60%),
+    var(--bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px 14px 24px;
+}
+
+.watch-stage {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* 顶部概念声明 */
+.concept-banner {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.concept-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--cyan);
+  background: rgba(56, 214, 255, 0.1);
+  border: 1px solid rgba(56, 214, 255, 0.36);
+}
+
+.concept-pill::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+}
+
+.concept-sub {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* 表壳与表带 */
+.watch-rig {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 14px;
+}
+
+.strap {
+  width: 128px;
+  height: 24px;
+  background: linear-gradient(180deg, #121b2c, #0a101c);
+  border: 1px solid rgba(130, 170, 230, 0.14);
+  position: relative;
+  z-index: 1;
+}
+
+.strap-top {
+  border-radius: 16px 16px 0 0;
+  border-bottom: 0;
+  margin-bottom: -14px;
+}
+
+.strap-bot {
+  border-radius: 0 0 16px 16px;
+  border-top: 0;
+  margin-top: -14px;
+}
+
+.watch-bezel {
+  --accent: var(--info);
+  position: relative;
+  z-index: 2;
+  width: min(352px, calc(100vw - 44px));
+  height: min(352px, calc(100vw - 44px));
+  padding: 12px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.12), transparent 46%),
+    linear-gradient(145deg, #1e2a40, #0b111e 65%, #162238);
+  border: 2px solid color-mix(in srgb, var(--accent) 55%, rgba(180, 205, 245, 0.25));
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.65),
+    0 0 0 5px rgba(8, 14, 26, 0.85),
+    0 0 36px -8px color-mix(in srgb, var(--accent) 55%, transparent);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.watch-bezel[data-level="safe"],
+.watch-bezel[data-level="home"] {
+  --accent: var(--safe);
+}
+
+.watch-bezel[data-level="out"] {
+  --accent: var(--out);
+}
+
+.watch-bezel[data-level="return"] {
+  --accent: var(--info);
+}
+
+.watch-bezel[data-level="escalated"],
+.watch-bezel[data-level="help"] {
+  --accent: var(--danger);
+}
+
+.watch-bezel[data-level="unbound"],
+.watch-bezel[data-level="waiting"] {
+  --accent: #7f95b8;
+}
+
+.crown,
+.side-btn {
+  position: absolute;
+  right: -9px;
+  width: 9px;
+  background: linear-gradient(180deg, #314361, #172235);
+  border: 1px solid rgba(160, 190, 235, 0.3);
+  border-left: 0;
+  border-radius: 0 5px 5px 0;
+  pointer-events: none;
+}
+
+.crown { top: 32%; height: 34px; }
+.side-btn { top: 56%; height: 24px; }
+
+/* 震动动画 */
+.watch-bezel.vib-short {
+  animation: watchShakeShort 1.4s ease-in-out infinite;
+}
+
+.watch-bezel.vib-long {
+  animation: watchShakeLong 0.42s linear infinite;
+}
+
+@keyframes watchShakeShort {
+  0%, 58%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  64% { transform: translate3d(-4px, 0, 0) rotate(-1.1deg); }
+  70% { transform: translate3d(4px, 0, 0) rotate(1.1deg); }
+  76% { transform: translate3d(-3px, 0, 0) rotate(-0.8deg); }
+  82% { transform: translate3d(3px, 0, 0) rotate(0.8deg); }
+  88% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+@keyframes watchShakeLong {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  20% { transform: translate3d(-4px, 1px, 0) rotate(-1.2deg); }
+  40% { transform: translate3d(4px, -1px, 0) rotate(1.2deg); }
+  60% { transform: translate3d(-4px, -1px, 0) rotate(-1deg); }
+  80% { transform: translate3d(4px, 1px, 0) rotate(1deg); }
+}
+
+/* 圆形屏幕 */
+.watch-dial {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 64%),
+    radial-gradient(circle at 50% 50%, #0d1629 0%, #050911 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 22px 24px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.dial-top {
+  width: 54%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font: 700 12px/1 var(--num);
+  color: var(--muted);
+}
+
+.tele-sig,
+.tele-bat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.sig-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 10px;
+}
+
+.sig-bars span {
+  width: 2.5px;
+  border-radius: 1px;
+  background: var(--cyan);
+}
+
+.sig-bars span:nth-child(1) { height: 4px; }
+.sig-bars span:nth-child(2) { height: 7px; }
+.sig-bars span:nth-child(3) { height: 10px; }
+
+.tele-sig.off .sig-bars span { background: var(--dim); opacity: 0.45; }
+
+.tele-clock {
+  font-size: 13px;
+  color: #dbe8ff;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.bat-shell {
+  width: 20px;
+  height: 10px;
+  padding: 1.5px;
+  border-radius: 3px;
+  border: 1.4px solid currentColor;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.bat-shell::after {
+  content: "";
+  position: absolute;
+  right: -3.5px;
+  top: 2px;
+  width: 2px;
+  height: 4px;
+  border-radius: 0 1px 1px 0;
+  background: currentColor;
+}
+
+.bat-shell i {
+  display: block;
+  height: 100%;
+  width: 60%;
+  border-radius: 1px;
+  background: var(--safe);
+  transition: width 0.35s ease, background 0.35s ease;
+}
+
+.tele-bat.low { color: var(--danger); }
+.tele-bat.low .bat-shell i { background: var(--danger); }
+
+/* 状态标签栏 */
+.dial-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  min-height: 22px;
+}
+
+.status-tag,
+.vib-tag,
+.wear-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.status-tag {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.vib-tag {
+  color: #ffe2a8;
+  background: rgba(255, 181, 71, 0.16);
+  border: 1px solid rgba(255, 181, 71, 0.48);
+}
+
+.wear-tag {
+  color: #ffb8c0;
+  background: rgba(255, 77, 94, 0.18);
+  border: 1px solid rgba(255, 77, 94, 0.5);
+}
+
+/* 中央大箭头与大字引导 */
+.dial-center {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 2px 4px;
+  min-height: 0;
+}
+
+.arrow-stage {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  flex: none;
+}
+
+.arrow-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--accent) 38%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  box-shadow: 0 0 22px -4px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.arrow-svg,
+.emblem-svg {
+  position: relative;
+  z-index: 1;
+  width: 42px;
+  height: 42px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 45%, transparent));
+}
+
+.dial-text {
+  margin: 0;
+  font-size: clamp(17px, 4.6vw, 20.5px);
+  line-height: 1.28;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+  max-width: 94%;
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dial-text.long {
+  font-size: clamp(14px, 3.8vw, 16px);
+  line-height: 1.25;
+}
+
+.dial-sub {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: #c3d3ec;
+  max-width: 86%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 底部 SOS 长按按钮与进度环 */
+.dial-bottom {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  padding-top: 2px;
+}
+
+.sos-btn {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  display: grid;
+  place-items: center;
+  transition: transform 0.14s ease;
+}
+
+.sos-btn:active:not(:disabled),
+.sos-btn.pressing:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.sos-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.sos-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.sos-track {
+  fill: rgba(255, 77, 94, 0.14);
+  stroke: rgba(255, 77, 94, 0.32);
+  stroke-width: 4.5;
+}
+
+.sos-progress {
+  fill: none;
+  stroke: #ff4d5e;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 245.04;
+  stroke-dashoffset: 245.04;
+  filter: drop-shadow(0 0 6px rgba(255, 77, 94, 0.75));
+}
+
+.sos-core {
+  position: relative;
+  z-index: 1;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff707e, #d9263a);
+  box-shadow: 0 6px 18px rgba(255, 77, 94, 0.42);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+}
+
+.sos-btn.sent .sos-core {
+  background: radial-gradient(circle at 35% 30%, #44efb4, #14a673);
+  box-shadow: 0 6px 18px rgba(46, 230, 166, 0.4);
+}
+
+.sos-core b {
+  font: 800 17px/1 var(--num);
+  letter-spacing: 0.08em;
+}
+
+.sos-core small {
+  margin-top: 3px;
+  font-size: 10px;
+  font-weight: 650;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* 表盘下方设备信息卡 */
+.watch-meta-card {
+  width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 11px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+
+.meta-row code {
+  font: 600 12px var(--mono);
+  color: var(--cyan);
+  background: rgba(56, 214, 255, 0.1);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.meta-row.muted {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.unbound-guide {
+  margin-top: 2px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 181, 71, 0.1);
+  border: 1px solid rgba(255, 181, 71, 0.35);
+  color: #ffe3ad;
+  font-size: 12.5px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.unbound-guide a {
+  color: var(--cyan);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.unbound-guide a:hover { text-decoration: underline; }
+
+.watch-alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.watch-alert-item {
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #ffc5cc;
+  background: rgba(255, 77, 94, 0.12);
+  border: 1px solid rgba(255, 77, 94, 0.38);
+}
+
+.watch-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.watch-nav a {
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--muted);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.watch-nav a:hover {
+  color: var(--text);
+  border-color: var(--line-2);
+}
+
+.watch-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 40;
+  max-width: min(360px, calc(100vw - 24px));
+  padding: 9px 15px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #eef5ff;
+  background: rgba(10, 17, 32, 0.96);
+  border: 1px solid rgba(56, 214, 255, 0.42);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+.watch-toast.warn { border-color: rgba(255, 181, 71, 0.6); color: #ffe3ad; }
+.watch-toast.danger { border-color: rgba(255, 77, 94, 0.65); color: #ffc5cc; }
+
+@media (max-width: 420px) {
+  body.watch-page { padding: 12px 10px 18px; }
+  .watch-stage { gap: 10px; }
+  .watch-bezel { padding: 10px; }
+  .watch-dial { padding: 18px 18px 12px; }
+  .dial-top { width: 56%; font-size: 11px; }
+  .arrow-stage { width: 54px; height: 54px; }
+  .arrow-svg, .emblem-svg { width: 34px; height: 34px; }
+  .dial-text { font-size: 17px; }
+  .dial-sub { font-size: 12.5px; }
+  .sos-btn { width: 74px; height: 74px; }
+  .sos-core { width: 58px; height: 58px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .watch-bezel.vib-short,
+  .watch-bezel.vib-long { animation: none; }
+}
+
+/* 同源嵌入只保留圆形表盘。落地页只读，指挥台保留长按求助。 */
+body.embedded-dial { padding: 0; background: transparent; overflow: hidden; }
+.embedded-dial .watch-stage > :not(.watch-rig), .embedded-dial .strap,
+.embedded-dial .crown, .embedded-dial .side-btn, .story-dial .dial-bottom,
+.embedded-dial .sig-bars, .embedded-dial .bat-shell { display: none; }
+.embedded-dial .watch-rig { padding: 0; }
+.embedded-dial .watch-bezel { width: 100vw; height: 100vw; padding: 3vw; transition: none; }
+.embedded-dial .watch-dial { justify-content: center; gap: 2.2vw; padding: 0; }
+.embedded-dial .dial-top { width: 56vw; font-size: 5.8vw; gap: 0; }
+.embedded-dial .tele-clock { font-size: 6.4vw; }
+.embedded-dial .dial-tags { min-height: 0; }
+.embedded-dial .status-tag { font-size: 7.1vw; padding: 0 5vw; }
+.embedded-dial .dial-center { flex: none; gap: 2vw; padding: 0; }
+.embedded-dial .arrow-stage { width: 20vw; height: 20vw; }
+.embedded-dial .arrow-svg { width: 16vw; height: 16vw; transition: none; }
+.embedded-dial .dial-text { font-size: 8.4vw; line-height: 1.25; }
+.embedded-dial .dial-sub { font-size: 6.9vw; line-height: 1.25; max-width: 72vw; }
+
+.guard-dial .watch-bezel { animation: none; }
+.guard-dial .watch-dial { gap: 1.3vw; }
+.guard-dial .dial-top { width: 49vw; font-size: 5vw; }
+.guard-dial .tele-clock { font-size: 5.5vw; }
+.guard-dial .vib-tag, .guard-dial .dial-sub { display: none; }
+.guard-dial .wear-tag, .guard-dial .status-tag { font-size: 5.4vw; padding: 0 3vw; }
+.guard-dial .dial-center { gap: 1vw; }
+.guard-dial .arrow-stage { width: 15vw; height: 15vw; }
+.guard-dial .arrow-svg, .guard-dial .emblem-svg { width: 12vw; height: 12vw; transition: none; }
+.guard-dial .dial-text { font-size: 6.4vw; max-width: 81vw; -webkit-line-clamp: 2; }
+.guard-dial .dial-bottom { padding: 0; }
+.guard-dial .sos-btn { width: 30vw; height: 30vw; }
+.guard-dial .sos-core { width: 25vw; height: 25vw; }
+.guard-dial .sos-core b { font-size: 6vw; }
+.guard-dial .sos-core small { font-size: 4.4vw; }
+.guard-dial .sos-btn:focus-visible { outline: 2px solid white; outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) { .sos-btn, .emblem-svg, .arrow-svg { transition: none; } }

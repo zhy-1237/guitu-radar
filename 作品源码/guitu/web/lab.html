@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070c14">
+  <link rel="icon" href="/web/icons/icon-192.png">
+  <title>走失推演台 · 归途雷达</title>
+  <link rel="stylesheet" href="/web/tokens.css">
+  <link rel="stylesheet" href="/web/lab.css">
+</head>
+<body class="lab-page">
+  <div class="lab-shell">
+    <header class="lab-topbar">
+      <a class="lab-brand" href="/" aria-label="归途雷达首页">
+        <svg class="lab-brand-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="7" opacity=".55"/><path d="M16 16 26 6M16 0v5M0 16h5M16 27v5M27 16h5"/><circle cx="16" cy="16" r="2" fill="currentColor"/></svg>
+        <span><strong>归途雷达</strong><small>走失推演台</small></span>
+      </a>
+      <div class="lab-top-status">
+        <span class="lab-live-dot" aria-hidden="true"></span>
+        <span id="modeLabel">推演链路准备中</span>
+        <span class="lab-separator" aria-hidden="true"></span>
+        <span id="engineBadge">地图引擎准备中</span>
+      </div>
+      <div class="lab-top-actions">
+        <button class="lab-top-link" id="pipelineOpen" type="button">推演步骤</button>
+        <button class="lab-top-link" id="modelOpen" type="button">模型说明</button>
+        <a class="lab-top-link lab-back" href="/guard?from=lab">守护台</a>
+        <button class="lab-mobile-toggle" id="mobileControlsOpen" type="button" aria-expanded="false" aria-controls="controlsPanel">参数</button>
+      </div>
+    </header>
+
+    <main class="lab-layout">
+      <aside class="lab-controls" id="controlsPanel" aria-label="推演输入">
+        <div class="panel-heading">
+          <div><h1>走失信息</h1></div>
+          <button class="icon-button mobile-close" id="mobileControlsClose" type="button" aria-label="收起参数">收起</button>
+        </div>
+        <label class="field-label" for="caseSelect">推演场景 <span id="caseBadge" class="source-pill">读取中</span></label>
+        <select id="caseSelect" class="control-select" aria-label="选择录制城市案例"></select>
+        <p id="caseMeta" class="field-note">载入案例后将显示地点与录制时间。</p>
+
+        <div class="rule-line"></div>
+        <div class="field-label">最后出现位置</div>
+        <div id="lastSeenReadout" class="last-seen-readout"></div>
+        <div id="riskReadout" class="field-note"></div>
+        <div id="radiusReadout" class="field-note"></div>
+        <details class="place-chooser" id="placeChooser">
+          <summary>换成我的地点</summary>
+          <p id="placeHint" class="field-note"></p>
+          <div class="place-search-wrap" hidden>
+            <label class="sr-only" for="placeSearch">搜索新的最后出现位置</label>
+            <input id="placeSearch" class="control-input" type="search" placeholder="城市、道路或地标" autocomplete="off">
+            <div id="placeSuggestions" class="place-suggestions" hidden></div>
+          </div>
+          <button id="mapPickButton" class="map-pick-button" type="button" hidden>在地图上选点</button>
+          <button id="chooseRecording" class="map-pick-button" type="button">选择录制城市</button>
+          <div id="placeChoice" hidden>
+            <p id="pickReadout"></p>
+            <button class="primary-button" type="button" id="runButton">推演新地点</button>
+            <button class="quiet-button" type="button" id="cancelPick">取消</button>
+          </div>
+          <div id="placeProgress" role="status" hidden><progress max="3" value="0"></progress><span></span></div>
+        </details>
+        <div class="rule-line"></div>
+        <div class="heading-field">
+          <div id="compass" role="slider" aria-label="拖动选择最后朝向，方向键微调" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" aria-valuetext="未知" tabindex="0">
+            <span>北</span><i></i>
+          </div>
+          <div><label class="field-label" for="headingInput">最后朝向 <output id="headingValue"></output></label>
+        <select id="headingInput" class="control-select">
+          <option value="">未知</option>
+          <option value="0">北</option><option value="45">东北</option><option value="90">东</option>
+          <option value="135">东南</option><option value="180">南</option><option value="225">西南</option>
+          <option value="270">西</option><option value="315">西北</option>
+        </select></div></div>
+        <div class="two-fields">
+          <label><span class="field-label">失联时刻</span><input id="hourInput" class="control-input" type="time" value="18:03"></label>
+          <label><span class="field-label">天气</span>
+            <select id="weatherInput" class="control-select">
+              <option value="scene">场景天气</option>
+              <option value="clear">晴</option><option value="rain">雨</option><option value="snow">雪</option>
+              <option value="fog">雾</option><option value="hot">高温</option>
+            </select>
+          </label>
+        </div>
+        <label class="range-field" for="searchersInput">
+          <span class="field-label">可用搜寻人数 <output id="searchersValue">3 人</output></span>
+          <input id="searchersInput" type="range" min="1" max="12" step="1" value="3">
+        </label>
+        <div class="anchor-block">
+          <div class="field-label">记忆锚点 <span class="field-note-inline">勾选参与推演</span></div>
+          <div id="anchorList" class="anchor-list"></div>
+        </div>
+        <div id="controlStatus" class="control-status" role="status" aria-live="polite"></div>
+        <div class="controls-footer">
+          <button id="resetCaseButton" class="quiet-button" type="button">恢复初始参数</button>
+          <span id="budgetLabel" class="budget-label"></span>
+        </div>
+      </aside>
+
+      <section class="lab-map-stage" aria-label="走失概率地图">
+        <div id="map" class="lab-map" role="application" tabindex="0" aria-label="概率地图。方向键平移，加减键缩放，Home 复位，选点时按回车确认中心。"></div>
+        <div id="pickPrompt" hidden>点击地图或按回车选中心点 <button type="button" id="exitPick" class="quiet-button">退出</button></div>
+        <div class="map-top-left">
+          <button id="heatToggle" class="map-control" type="button" aria-pressed="false">显示概率分布</button>
+          <span id="mapElapsedLabel" class="map-time-chip">30 分钟</span>
+        </div>
+        <div class="map-top-right">
+          <button id="fitMapButton" class="map-control" type="button" aria-label="查看全部搜索区域">全域</button>
+          <button id="zoomInButton" class="map-control" type="button" aria-label="放大地图">＋</button>
+          <button id="zoomOutButton" class="map-control" type="button" aria-label="缩小地图">−</button>
+        </div>
+        <div class="map-legend" aria-label="地图图例">
+          <span class="legend-heat" hidden>网格概率 <i class="legend-ramp" aria-hidden="true"></i> 高</span>
+          <span class="legend-zones" role="img" aria-label="分区概率由低到高，分界为 3%、6%、12%、20%">
+            <i class="legend-zone swatch-zone-0"></i><i class="legend-zone swatch-zone-1"><small>3</small></i>
+            <i class="legend-zone swatch-zone-2"><small>6</small></i><i class="legend-zone swatch-zone-3"><small>12</small></i>
+            <i class="legend-zone swatch-zone-4"><small>20%</small></i>
+          </span>
+          <span><i class="legend-segment"></i>优先区</span><span><i class="legend-location"></i>最后出现</span><span class="legend-route"><i></i>步行路线</span>
+        </div>
+        <div class="map-attribution" id="mapAttribution">概率网格来自本次推演</div>
+      </section>
+
+      <aside class="lab-results" aria-label="推演结论与优先区域">
+        <div class="result-scroll">
+          <section class="result-lead" aria-live="polite">
+            <p id="sceneOrigin" hidden></p>
+            <div class="result-kicker"><span class="result-time-group"><span id="leadTime"></span><span id="previewNotice" class="preview-inline" hidden aria-hidden="true"> · 预览中，结论未更新</span></span><span id="resultSource" class="source-pill">—</span></div>
+            <h2 id="resultHeadline">正在计算优先搜索区域</h2>
+            <div class="lead-stat-row">
+              <div><strong id="leadProbability">—</strong><span>优先区概率</span></div>
+              <div><strong id="leadArea">—</strong><span>面积</span></div>
+              <div><strong id="leadWalk">—</strong><span>到达时间</span></div>
+            </div>
+            <p id="resultSubline" class="result-subline">加载案例后，地图将显示概率分布与搜索顺序。</p>
+          </section>
+
+          <section id="bayesPanel" class="bayes-panel" hidden aria-live="polite">
+            <div class="bayes-heading"><span class="bayes-mark" aria-hidden="true">↗</span><strong>搜索后概率重新分配</strong><button id="undoSearchButton" type="button" class="undo-button">撤销</button></div>
+            <p id="bayesSummary"></p>
+            <div id="bayesRows" class="bayes-rows"></div>
+          </section>
+
+          <div id="firstHint" hidden>
+            <span>试试<button id="trySearch" type="button">搜过了，没找到</button>，看看下一步去哪找。</span>
+            <button id="dismissHint" type="button" aria-label="关闭提示">×</button>
+          </div>
+          <section class="curve-section">
+            <div class="section-heading"><h3>模型预期</h3><span class="curve-disclaimer">真实效果尚未验证</span></div>
+            <p id="curveCaption" class="field-note">累计找到概率 · 相同人数、速度与检出率</p>
+            <div class="curve-wrap"><svg id="searchCurve" viewBox="0 0 320 122" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-label="按概率顺序和由近到远顺序搜索的累计找到概率曲线"></svg></div>
+            <div class="curve-legend"><span><i class="curve-line curve-model"></i>按概率找</span><span><i class="curve-line curve-ring"></i>由近到远找</span></div>
+            <output id="curveReadout"></output>
+          </section>
+
+          <section class="segments-section">
+            <div class="section-heading"><div><h3>优先搜索区域</h3><p id="coveredLabel">按当前概率排序</p></div><button id="planOpen" class="undo-button" type="button">查看分工</button></div>
+            <ol id="segmentList" class="segment-list"></ol>
+            <section id="searchedGroup" hidden>
+              <h3 id="searchedHeading"></h3>
+              <ul id="searchedList" class="segment-list"></ul>
+            </section>
+          </section>
+          <section class="result-footnote" id="noticeList"></section>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="lab-timeline">
+      <label class="timeline-title" for="timelineInput"><span>失联时长</span><strong id="timelineValue">30 分钟</strong></label>
+      <button id="playTimelineButton" class="timeline-play" type="button" aria-label="播放时间变化">▶</button>
+      <input id="timelineInput" type="range" min="15" max="180" step="1" value="30" aria-label="失联时长">
+      <div id="timelineTicks" class="timeline-ticks"><span>15 分钟</span><span>3 小时</span></div>
+      <button id="timelineReset" class="quiet-button timeline-note" type="button">恢复初始时长</button>
+    </footer>
+  </div>
+
+  <dialog id="expiredDialog" class="lab-dialog" aria-labelledby="expiredTitle" aria-describedby="expiredMessage">
+    <div class="dialog-header"><h2 id="expiredTitle">推演场景已过期</h2></div>
+    <div class="dialog-body">
+      <p id="expiredMessage" role="status"></p>
+      <button id="reloadScene" type="button" class="primary-button">重新载入当前案例</button>
+      <button id="keepScene" type="button" class="quiet-button">保留上次结果</button>
+    </div>
+  </dialog>
+
+  <dialog id="runDialog" class="lab-dialog" aria-labelledby="runTitle">
+    <div class="dialog-header"><h2 id="runTitle">推演新地点</h2></div>
+    <div class="dialog-body">
+      <strong id="runLocation"></strong>
+      <ol id="runSteps">
+        <li>已确认最后出现位置</li>
+        <li>高德查询与概率计算</li>
+        <li>生成分区和搜寻顺序</li>
+      </ol>
+      <p id="runStatus" role="status"></p>
+      <button type="button" class="primary-button" id="runDone" hidden>查看结果</button>
+    </div>
+  </dialog>
+
+  <dialog id="planDialog" class="lab-dialog">
+    <div class="dialog-header"><h2>分工与沿途提醒</h2><button class="dialog-close" type="button" data-close-dialog aria-label="关闭">×</button></div>
+    <div class="dialog-body" id="planDetail"></div>
+  </dialog>
+
+  <dialog id="modelDialog" class="lab-dialog">
+    <div class="dialog-header"><div><h2>模型说明</h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="关闭">×</button></div>
+    <div class="dialog-body">
+      <p class="dialog-intro">模型结合失联时长、朝向和周边地点，给出各区的搜寻先后。百分比是模型估计，不是定位结果。打开「显示概率分布」可查看计算明细，颜色按该时刻最高值归一，用对数色阶。</p>
+      <div id="modelParams" class="model-params"></div>
+      <section class="limits-block"><h3>使用边界</h3><ul id="modelLimits"></ul></section>
+      <section class="mcp-block"><div><h3>接到你的智能体</h3></div><p>将下面配置添加到支持 Streamable HTTP 的 MCP 客户端。请求按服务端配置执行。</p><code id="mcpAddress" class="mcp-address"></code><pre id="mcpConfig" class="mcp-config"></pre><button id="copyMcpButton" class="primary-button" type="button">复制 MCP 配置</button><span id="mcpCopyStatus" class="copy-status" role="status" aria-live="polite"></span></section>
+    </div>
+  </dialog>
+
+  <dialog id="pipelineDialog" class="lab-dialog">
+    <div class="dialog-header"><div><h2>这次推演用了什么</h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="关闭">×</button></div>
+    <div class="dialog-body"><p id="pipelineIntro" class="dialog-intro">每一步注明数据来源、耗时与它对结果的作用。</p><ol id="pipelineList" class="pipeline-list"></ol></div>
+  </dialog>
+
+  <dialog id="podDialog" class="pod-dialog">
+    <div class="dialog-header"><div><h2 id="podTitle">选择搜索细致程度</h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="关闭">×</button></div>
+    <p class="pod-explainer">假如人在这片区域，这次搜索有多大把握发现？把握越大，搜空后这里的剩余概率就越低。</p>
+    <div class="pod-options"><button type="button" data-pod="0.5"><strong>一般搜索</strong><span>检出率 50%</span></button><button type="button" data-pod="0.7"><strong>标准搜索</strong><span>检出率 70%</span></button><button type="button" data-pod="0.9"><strong>仔细搜索</strong><span>检出率 90%</span></button></div>
+  </dialog>
+
+  <div id="toastRegion" class="lab-toast" role="status" aria-live="polite"></div>
+  <script src="/web/map.js"></script>
+  <script src="/web/lab.js"></script>
+</body>
+</html>

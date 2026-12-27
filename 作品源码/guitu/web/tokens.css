@@ -1,0 +1,43 @@
+/* 归途雷达 · 设计变量（lab / guard / landing 共用，先于各页面样式引入）
+ * 原则：深色只有三层；青色=系统与交互，琥珀=警惕，红=高危，绿=安全，紫=记忆锚点。颜色只表达语义，不做装饰。 */
+:root {
+  --gt-bg: #070c14;
+  --gt-surface: #0e1622;
+  --gt-raised: #152031;
+  --gt-line: rgba(148, 178, 214, .16);
+  --gt-line-strong: rgba(148, 178, 214, .32);
+  --gt-text: #eaf1fa;
+  --gt-text-2: #a9b9cd;
+  --gt-text-3: #7f90a6;
+  --gt-accent: #3cc8f4;
+  --gt-accent-ink: #04202b;
+  --gt-safe: #3ddc97;
+  --gt-warn: #ffb547;
+  --gt-danger: #ff5a68;
+  --gt-anchor: #a58bff;
+  /* 推演台分区的绝对概率，依次从 0%、3%、6%、12%、20% 起。 */
+  --gt-zone-0: #5b3a16;
+  --gt-zone-1: #a65f12;
+  --gt-zone-2: #d98216;
+  --gt-zone-3: #ffb93e;
+  --gt-zone-4: #ffe58a;
+  --gt-zone-alpha-0: .34;
+  --gt-zone-alpha-1: .46;
+  --gt-zone-alpha-2: .58;
+  --gt-zone-alpha-3: .70;
+  --gt-zone-alpha-4: .82;
+  --gt-zone-searched: #7f90a6;
+  --gt-zone-searched-alpha: .18;
+  /* 概率热力：低→高，亮度单调递增，色弱可辨 */
+  --gt-heat-0: #1b2a4a;
+  --gt-heat-1: #5b3a86;
+  --gt-heat-2: #b63d78;
+  --gt-heat-3: #f2704f;
+  --gt-heat-4: #ffc65c;
+  --gt-heat-5: #fff6cf;
+  --gt-font: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --gt-num: "DIN Alternate", "Bahnschrift", "SF Pro Display", var(--gt-font);
+  --gt-fs-1: 12px; --gt-fs-2: 13px; --gt-fs-3: 15px; --gt-fs-4: 18px; --gt-fs-5: 24px; --gt-fs-6: 36px;
+  --gt-r-s: 6px; --gt-r-m: 10px; --gt-r-l: 14px;
+  --gt-gap-1: 4px; --gt-gap-2: 8px; --gt-gap-3: 12px; --gt-gap-4: 16px; --gt-gap-5: 24px; --gt-gap-6: 40px;
+}

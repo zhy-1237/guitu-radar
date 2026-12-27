@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>归途雷达 · 守护指挥台</title>
+  <meta name="theme-color" content="#070c14">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/web/icons/icon-192.png">
+  <link rel="stylesheet" href="/web/tokens.css">
+  <link rel="stylesheet" href="/web/guard.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" title="回到开场演示">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/>
+        <circle cx="20" cy="20" r="10.5" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="1.5"/>
+        <path d="M20 20 L20 3 A17 17 0 0 1 35.5 13 Z" fill="currentColor" fill-opacity=".28"/>
+        <circle cx="20" cy="20" r="3.2" fill="currentColor"/>
+        <circle cx="29" cy="10.5" r="2.2" fill="#ffb547"/>
+      </svg>
+      <span class="brand-text"><b>归途雷达</b><small>守护指挥台</small></span>
+    </a>
+    <div class="status-pill" id="statusPill" data-status="safe" role="status"><i></i><span id="statusText">安全守护中</span></div>
+    <div class="clock"><small id="clockNote">守护时钟</small><b id="clock">--:--:--</b></div>
+    <span id="wxChip" hidden></span>
+    <span class="chip mode" id="modeBadge">—</span>
+    <nav class="links" aria-label="关联页面与设置">
+      <a id="elderLink" href="/elder" target="_blank" rel="noopener">老人端</a>
+      <a id="cardLink" href="/card" target="_blank" rel="noopener">协查卡</a>
+      <a class="lab-link" href="/lab">推演台</a>
+      <details class="menu" id="moreMenu">
+        <summary>更多</summary>
+        <div class="menu-body">
+          <button type="button" id="realLocationBtn" hidden>真实定位体验</button>
+          <button type="button" id="introBtn" aria-haspopup="dialog" aria-controls="guardIntro" hidden>功能指引</button>
+          <button type="button" id="settingsBtn">设置</button>
+          <span id="visitorQuota" hidden></span>
+        </div>
+      </details>
+    </nav>
+  </header>
+
+  <main class="grid">
+    <aside class="col left" aria-label="老人和风险">
+      <details class="panel elder-card fold" open>
+        <summary>老人档案与当前位置</summary>
+        <div class="elder-head">
+          <div class="avatar" id="avatar">王</div>
+          <div class="elder-id">
+            <h2>
+              <span id="elderName">—</span>
+              <small id="elderMeta"></small>
+              <span class="elder-watch" id="elderWatch" hidden title="穿戴手表状态与电量">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <rect x="4.5" y="1" width="7" height="2.2" rx="0.8" fill="currentColor" opacity="0.65"/>
+                  <rect x="4.5" y="12.8" width="7" height="2.2" rx="0.8" fill="currentColor" opacity="0.65"/>
+                  <circle cx="8" cy="8" r="4.8" stroke="currentColor" stroke-width="1.4" fill="none"/>
+                  <path d="M8 5.8V8l1.6 1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+                <span id="elderWatchBat">--%</span>
+              </span>
+            </h2>
+            <p id="elderCond">—</p>
+          </div>
+          <span class="chip" id="elderChip">在家附近</span>
+        </div>
+        <dl class="kv">
+          <div><dt>距家</dt><dd id="kvDist">—</dd></div>
+          <div><dt>方向 · 步速</dt><dd id="kvMove">—</dd></div>
+          <div><dt>外出时长</dt><dd id="kvOut">—</dd></div>
+          <div><dt>手机电量</dt><dd id="kvBattery">—</dd></div>
+        </dl>
+        <p class="addr" id="elderAddr">—</p>
+        <p class="judge" id="elderJudge"></p>
+      </details>
+      <section class="panel risk-panel" aria-label="走失风险">
+        <header class="panel-h"><h3>走失风险指数 <em>WRI</em></h3><span class="muted" id="riskSrc">8 个因子</span></header>
+        <div class="gauge">
+          <div class="gauge-num"><b id="riskScore">0</b><span> / 100</span><strong id="riskLabel">安全</strong></div>
+          <div class="trend"><span>60</span><span>35</span><svg id="gauge" preserveAspectRatio="none" role="img" viewBox="0 0 200 90"></svg></div>
+        </div>
+        <p class="foot-note" id="riskNote">35 分需警惕，60 分升级为疑似走失。</p>
+        <ul class="factors" id="factors"></ul>
+        <button class="link" id="factorToggle" aria-expanded="false" aria-controls="factors" type="button">展开全部因子</button>
+      </section>
+      <details class="panel predict-panel fold" open>
+        <summary>去向预测</summary>
+        <header class="panel-h"><h3>去向预测 <em>记忆锚点</em></h3><button type="button" class="link" id="editAnchors">编辑</button></header>
+        <ol class="predict" id="predList"></ol>
+        <p class="foot-note">百分比表示行进方向与熟悉地点的吻合度。</p>
+      </details>
+      <details class="panel watch-panel" id="watchPanel" aria-labelledby="watchTitle">
+        <summary><span id="watchTitle">智能手表 <small>概念演示</small></span><span class="watch-state-chip" id="watchBindChip" data-state="unbound">同步中</span></summary>
+        <div id="watchControls">
+          <iframe id="watchFrame" src="/watch?guard=1" title="老人端智能手表表盘，长按 SOS 3 秒模拟求助"></iframe>
+          <div class="watch-acts" id="watchActions" role="group" aria-label="智能手表操作">
+            <button type="button" class="btn" id="watchBindBtn" data-device-act="bind" disabled>绑定手表</button>
+            <button type="button" class="btn" id="watchWearBtn" data-device-act="unwear" disabled>模拟摘下</button>
+            <a class="btn ok" id="watchOpenBtn" href="/watch" target="_blank" rel="noopener">打开表盘</a>
+          </div>
+        </div>
+        <p class="hint" id="watchFeedback" role="status"></p>
+        <div class="watch-bat-row">
+          <span>电量</span>
+          <div class="watch-bat-bar" aria-hidden="true"><i id="watchBatBar"></i></div>
+          <b id="watchBatVal">—</b>
+        </div>
+        <p class="watch-summary"><span id="watchGuide">正在同步手表状态…</span> · 最后上报 <time id="watchReport">—</time></p>
+        <ul class="watch-alerts" id="watchAlerts" hidden></ul>
+        <details>
+          <summary>穿戴设备详情</summary>
+          <div class="watch-id-row"><b id="watchModel">—</b><code id="watchCode">—</code></div>
+          <dl class="kv watch-kv">
+            <div><dt>信号</dt><dd id="watchSignal">—</dd></div>
+            <div><dt>定位方式</dt><dd id="watchLocate">—</dd></div>
+          </dl>
+        </details>
+      </details>
+      <details class="panel" id="wxBox" hidden>
+        <summary>天气与风险计算</summary>
+          <div class="wx-head">
+            <span>场景天气</span>
+            <div class="wx-switch" role="group" aria-label="天气来源切换">
+              <button type="button" id="wxModeScene" data-wmode="scene">12-06 场景</button>
+              <button type="button" id="wxModeLive" data-wmode="live">今日天气</button>
+            </div>
+          </div>
+          <div class="wx-cols">
+            <div class="wx-card" id="wxUsedCard">
+              <div class="wx-card-top"><small>计入 WRI 的场景天气</small></div>
+              <div class="wx-val-row"><b id="wxUsedVal">—</b><span class="src-badge src-snapshot" id="wxUsedBadge">录制回放</span></div>
+              <span class="wx-sub" id="wxUsedLabel">—</span>
+            </div>
+            <div class="wx-card" id="wxLiveCard">
+              <div class="wx-card-top"><small id="wxLiveTitle">今日天气</small></div>
+              <div class="wx-val-row"><b id="wxLiveVal">—</b><span class="src-badge src-mcp" id="wxLiveBadge" hidden>MCP</span></div>
+              <span class="wx-sub" id="wxLiveLabel">—</span>
+            </div>
+          </div>
+          <p class="wx-note" id="wxNote" hidden></p>
+      </details>
+    </aside>
+
+    <section class="stage" aria-label="守护地图与演示">
+      <div class="map-tools" role="group" aria-label="地图控制">
+        <button type="button" id="followBtn" class="on" title="跟随老人位置" aria-pressed="true">跟随</button>
+        <button type="button" id="fitBtn" title="显示全部">全局</button>
+        <button type="button" id="zinBtn" title="放大" aria-label="放大">＋</button>
+        <button type="button" id="zoutBtn" title="缩小" aria-label="缩小">－</button>
+        <details id="legendMenu">
+          <summary>图例</summary>
+          <div class="legend" id="legend">
+            <span><i class="lg-zone"></i>安全区</span>
+            <span><i class="lg-trail"></i>老人轨迹</span>
+            <span><i class="lg-route"></i>回家路线</span>
+            <span><i class="lg-sector"></i>搜寻优先区</span>
+            <span><i class="lg-anchor"></i>记忆锚点</span>
+            <span><i class="lg-vol"></i>守护者</span>
+            <span class="wide"><i class="lg-station"></i>候选驿站（未签约，仅示意）</span>
+            <label class="wide"><input type="checkbox" id="trackToggle"> 猎鹰纠偏轨迹</label>
+            <small class="wide" id="engineBadge"></small>
+            <button type="button" id="engineBtn" title="切换地图引擎">引擎</button>
+          </div>
+        </details>
+        <button type="button" id="pipOpen" aria-controls="pip">老人画面</button>
+      </div>
+      <div class="map-area">
+        <div id="map" class="map"></div>
+        <div class="pip" id="pip" hidden>
+          <div class="pip-bar"><span>老人手机画面</span><button type="button" id="pipClose" title="收起">收起</button></div>
+          <iframe id="pipFrame" title="老人端画面" src="about:blank" loading="lazy"></iframe>
+        </div>
+      </div>
+      <div id="searchBar" hidden>
+        <div><b id="heatTitle">搜寻优先区</b><small id="searchAge" aria-live="polite"></small></div>
+        <ol id="heatRanks" aria-label="模型估计可能性前三名" hidden></ol>
+        <a href="/lab?from=guard" id="heatLink">查看推算依据 ↗</a>
+      </div>
+      <div class="player" id="player">
+        <div class="player-row">
+          <div class="player-btns">
+            <button type="button" id="simReset" title="重置演示" aria-label="重置演示">↺</button>
+            <button type="button" id="simBack" title="上一步" aria-label="上一步"><svg viewBox="0 0 20 20"><path d="M3 3h2v14H3zM16 3 6 10l10 7z"/></svg></button>
+            <button type="button" id="simPlay" class="play" title="自动播放">播放</button>
+            <button type="button" id="simStep" title="下一步" aria-label="下一步"><svg viewBox="0 0 20 20"><path d="M15 3h2v14h-2zM4 3l10 7-10 7z"/></svg></button>
+          </div>
+          <div class="player-label"><b id="simLabel">黄昏独自出门</b><small id="playHint">点播放，约 1 分钟看完从离家到接回</small></div>
+          <span id="simCount">0 / 0</span>
+        </div>
+        <div class="timeline">
+          <div class="bar"><i id="simFill"></i></div>
+          <button id="simStart" type="button" hidden></button>
+          <button id="simExit" type="button" hidden></button>
+          <button id="simEsc" type="button" hidden></button>
+          <button id="simHard" type="button" hidden></button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="col right" aria-label="处置与记录">
+      <section class="panel next-panel">
+        <h3 id="storyTitle">现在该做什么</h3>
+        <div class="alert" id="alert" role="status" hidden>
+          <b id="alertTitle"></b><p id="alertText"></p>
+        </div>
+        <p id="actHint">安全时无需处置</p>
+        <div id="primarySlot">
+          <button type="button" class="btn" id="storyStart">从头看完整演示</button>
+          <button type="button" class="btn" id="contextAction" hidden></button>
+          <button type="button" class="btn" id="ackHelp" hidden>已联系老人</button>
+        </div>
+      </section>
+      <section class="panel guide-panel">
+        <header class="panel-h"><h3>老人听到的话</h3><button type="button" class="link" id="speakBtn">播放语音</button></header>
+        <div class="strategy" id="strategy">静默守护</div>
+        <blockquote id="guideText">老人在安全区内，系统静默守护，不打扰。</blockquote>
+        <div class="guide-meta" id="guideMeta" hidden>
+          <span class="rel-arrow" id="relArrow">↑</span>
+          <div><b id="lmName">—</b><small id="lmSub">—</small></div>
+        </div>
+        <details id="guideDetails">
+          <summary>回家路线与位置描述</summary>
+          <div class="route-box" id="routeBox" hidden></div>
+          <p class="hint" id="childHint"></p>
+        </details>
+      </section>
+      <details class="panel act-panel fold" open>
+        <summary>处置进度与协作</summary>
+        <header class="panel-h"><h3>处置进度</h3><span class="muted" id="storyState"></span></header>
+        <ol id="storySteps"><li>派单</li><li>接应</li><li>找到</li><li>到家</li></ol>
+        <details id="actionDetails">
+          <summary id="actionSummary">处置操作与守护者</summary>
+        <div class="act-grid" id="actGrid">
+          <button type="button" class="btn" id="actDispatch" data-act="dispatch">一键派单</button>
+          <button type="button" class="btn" id="actCard" data-act="card">寻人协查卡</button>
+          <button type="button" class="btn" id="actTaxi" data-act="taxi">打车接回 <small>MCP</small></button>
+          <button type="button" class="btn" id="actNavi" data-act="navi">导航去找 <small>MCP</small></button>
+          <button type="button" class="btn ok" id="actFound" data-act="found">已找到</button>
+          <button type="button" class="btn ok" id="actHome" data-act="home">已接回家</button>
+        </div>
+        <div class="mcp-out" id="mcpOut" hidden></div>
+        <ul class="vols" id="vols"></ul>
+        </details>
+      </details>
+
+      <details class="panel chain-panel fold" open>
+        <summary>决策链、事件与能力台账</summary>
+        <header class="panel-h">
+          <nav class="tabs" aria-label="处置记录">
+            <button type="button" data-tab="trace" aria-pressed="true" class="on">决策链</button>
+            <button type="button" data-tab="events" aria-pressed="false">事件 <i id="evBadge" hidden></i></button>
+            <button type="button" data-tab="ops" aria-pressed="false">能力台账</button>
+          </nav>
+          <button type="button" class="link" id="ackAll" hidden>全部已读</button>
+        </header>
+        <p class="trace-meta" id="traceMeta"></p>
+        <p id="traceLegend"></p>
+        <ol class="trace" id="trace"></ol>
+        <ol class="events" id="events" hidden></ol>
+        <section id="systemStrip" hidden>
+          <header class="panel-h"><b id="systemHeadline"></b><button class="link" type="button" id="systemRefresh">刷新</button></header>
+          <p id="systemNote"></p>
+          <dl class="ledger">
+            <div><dt>WRI</dt><dd id="sysWri"></dd><dd>8 个风险因子</dd></div>
+            <div><dt>高德</dt><dd id="sysAmap"></dd><dd id="sysAmapNote"></dd></div>
+            <div><dt>MCP</dt><dd id="sysMcp"></dd><dd id="sysMcpNote"></dd></div>
+            <div><dt>决策链</dt><dd id="sysTrace"></dd><dd id="sysTraceNote"></dd></div>
+          </dl>
+        </section>
+      </details>
+    </aside>
+  </main>
+
+  <dialog id="realLocationDialog" class="settings real-location-dialog" aria-labelledby="realLocationTitle">
+    <form method="dialog" class="real-location-form">
+      <header><h3 id="realLocationTitle">真实定位体验</h3><button type="button" class="link" id="realLocationClose">关闭</button></header>
+      <div class="real-location-body">
+        <p>这会为当前访客创建独立试用会话，不会改动录制演示或其他访客。</p>
+        <ol>
+          <li>家属请在家中用此设备允许定位，当前位置将作为“家”。</li>
+          <li>再点“用手机当老人端”，老人打开链接并允许定位。</li>
+          <li>老人手机和家属指挥台都要保持页面打开；锁屏或切到后台可能暂停上报。</li>
+          <li>不发送系统推送，也不自动联系救援人员；请家属保持指挥台打开并及时电话确认。</li>
+        </ol>
+        <p class="real-location-warning">仅供受控试用，不是紧急看护服务。位置与轨迹保存在本试用会话中，闲置 24 小时后清理。</p>
+        <div class="real-location-fields">
+          <label>老人怎么称呼<input id="realElderName" maxlength="12" placeholder="例如：王叔叔"></label>
+          <label>家属称呼<input id="realFamilyName" maxlength="12" placeholder="例如：小雨"></label>
+          <label>关系<input id="realFamilyRelation" maxlength="6" placeholder="例如：女儿"></label>
+          <label>家属电话（选填）<input id="realFamilyPhone" maxlength="20" inputmode="tel" placeholder="只保存在本试用会话"></label>
+        </div>
+      </div>
+      <p id="realLocationStatus" class="real-location-status" role="status" aria-live="polite"></p>
+      <footer>
+        <button type="button" class="btn" id="realLocationCancel">取消</button>
+        <button type="button" class="btn primary" id="realLocationStart">确认并设置家庭位置</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="guardIntro" class="guard-intro" aria-labelledby="introLabel" aria-describedby="introStep introTitle introText">
+    <div id="introFrame" aria-hidden="true" hidden></div>
+    <div id="introPanel" tabindex="-1">
+      <header>
+        <strong id="introLabel">守护指挥台 · 功能指引</strong>
+        <button type="button" class="link" id="introSkip">跳过</button>
+      </header>
+      <div aria-live="polite" aria-atomic="true">
+        <span id="introStep"></span>
+        <h2 id="introTitle"></h2>
+        <p id="introText"></p>
+      </div>
+      <footer>
+        <button type="button" class="btn" id="introPrev">上一步</button>
+        <button type="button" class="btn" id="introNext" autofocus>了解，继续</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog id="settings" class="settings">
+    <form method="dialog" id="settingsForm">
+      <header><h3>守护设置</h3><button type="button" class="link" id="settingsClose">关闭</button></header>
+      <div class="set-grid">
+        <fieldset>
+          <legend>老人档案 <small>用于协查卡与语音称呼</small></legend>
+          <label>姓名<input name="name" maxlength="12"></label>
+          <label>子女对他的称呼<input name="call" maxlength="6" placeholder="爸"></label>
+          <label>年龄<input name="age" maxlength="3"></label>
+          <label>性别<input name="gender" maxlength="2"></label>
+          <label>身高<input name="height" maxlength="8"></label>
+          <label class="wide">今日穿着<input name="clothing" maxlength="40"></label>
+          <label class="wide">体貌特征<input name="features" maxlength="40"></label>
+          <label class="wide">病情<input name="condition" maxlength="30"></label>
+        </fieldset>
+        <fieldset>
+          <legend>家属 · 安抚语</legend>
+          <label>家属姓名<input name="fname" maxlength="12"></label>
+          <label>关系<input name="frelation" maxlength="6"></label>
+          <label class="wide">电话<input name="fphone" maxlength="20" inputmode="tel"></label>
+          <label class="wide">安抚语（老人听到的第一句话）<textarea name="phrase" rows="2" maxlength="80"></textarea></label>
+          <label class="wide">安全区半径 <output id="radiusOut">800 米</output><input type="range" name="radius" min="300" max="2000" step="50"></label>
+          <label class="wide">家的位置 <small id="homeNote"></small>
+            <input name="homeSearch" placeholder="输入小区名搜索（高德输入提示）" autocomplete="off">
+          </label>
+          <ul class="tips" id="homeTips"></ul>
+        </fieldset>
+        <fieldset class="anchors-set">
+          <legend>记忆锚点 <small>老单位、老房子、常去的地方</small></legend>
+          <ul id="anchorList"></ul>
+          <div class="anchor-add">
+            <input id="anchorLabel" placeholder="叫法，如：老单位" maxlength="10">
+            <input id="anchorSearch" placeholder="搜索真实地点" autocomplete="off">
+          </div>
+          <ul class="tips" id="anchorTips"></ul>
+        </fieldset>
+      </div>
+      <footer><span class="muted" id="settingsMsg"></span><button type="submit" class="btn" id="settingsSave">保存设置</button></footer>
+    </form>
+  </dialog>
+
+  <div class="tour-showcase" id="tourShowcase" hidden aria-live="polite">
+    <div class="ts-card" id="tourShowcaseCard" data-kind="elder">
+      <div class="ts-head">
+        <span class="ts-badge">实时联动画面</span>
+        <b id="tourShowcaseTitle">老人手机端</b>
+        <small id="tourShowcaseNote"></small>
+      </div>
+      <div class="ts-frame-wrap">
+        <iframe id="tourShowcaseFrame" title="演示联动画面" src="about:blank"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="tour-hud" id="tourHud" hidden role="region" aria-label="自动演示字幕">
+    <div class="th-top">
+      <span class="th-pill" id="tourPill">● 录屏自动演示</span>
+      <span class="th-step" id="tourStepLabel">01 / 17</span>
+      <span class="th-cap" id="tourCapLabel">高德能力：—</span>
+      <span class="th-time" id="tourTimeLabel">00:00 / 03:50</span>
+      <div class="th-ctrls">
+        <button type="button" id="tourPauseBtn">空格 暂停</button>
+        <button type="button" id="tourExitBtn">Esc 退出</button>
+      </div>
+    </div>
+    <p class="th-sub" id="tourSubText">正在准备归途雷达全流程演示…</p>
+    <div class="th-bar"><i id="tourProgress"></i></div>
+  </div>
+
+  <div class="toasts" id="toasts" role="status"></div>
+  <script src="/web/map.js"></script>
+  <script src="/web/qr.js"></script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+  <script src="/web/guard.js"></script>
+</body>
+</html>
